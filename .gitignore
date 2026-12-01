@@ -23,6 +23,7 @@ storage/olap/*.duckdb
 storage/olap/*.db
 storage/oltp/*.db
 storage/vector/*
+!storage/vector/.gitkeep
 storage/quarantine/*.json
 storage/ops/*.jsonl
 storage/ops/*.json
