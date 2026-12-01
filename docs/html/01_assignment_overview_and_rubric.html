@@ -27,19 +27,19 @@
     <h2>The 3 Real Employee Journeys (+ Mandatory Quarantine Proof)</h2>
     <div class="grid">
       <div class="card">
-        <span class="badge">Journey 1</span>
+        <span class="badge">Journey 1 · Member 1</span>
         <h3>New-Hire Onboarding</h3>
         <p><strong>Inputs:</strong> Resume, interview positives &amp; gaps, official JD, plus <strong>Week-1 "unsaid" expectations</strong> (undocumented Airflow prefixes, CAB release rules, FinOps cost tags).</p>
         <p><strong>Run Modes:</strong> Batch (pre-joining) + On-Demand (after Week-1 check-in).</p>
       </div>
       <div class="card">
-        <span class="badge">Journey 2</span>
+        <span class="badge">Journey 2 · Member 2</span>
         <h3>Internal Promotion &amp; Role Growth</h3>
         <p><strong>Inputs:</strong> Current vs. target JD &amp; competency matrix, past appraisals, project delivery history, 360/mentor feedback.</p>
         <p><strong>Guardrail:</strong> AI recommends prep plans; <em>never auto-approves promotion</em>.</p>
       </div>
       <div class="card">
-        <span class="badge">Journey 3</span>
+        <span class="badge">Journey 3 · Member 3</span>
         <h3>Work-Stack &amp; PoC Shifts</h3>
         <p><strong>Inputs:</strong> Current tech stack, short-notice PoC/secondment brief, target platform, tight delivery deadline.</p>
         <p><strong>Goal:</strong> High-urgency ramp-up plan with hands-on PoC demo rubric.</p>
@@ -84,14 +84,14 @@
       (1) Never auto-approve promotions or fail probation; (2) Never ingest raw PII into embeddings or analytics without masking; (3) Never penalize employees for approved leave or rotational shifts in readiness/fitment scores; (4) Never use future post-training scores or promotion outcomes as input features (zero data leakage).
     </div>
 
-    <h2>Evaluation Rubric (10 Marks Total) &amp; How We Score 100%</h2>
+    <h2>Evaluation Rubric (10 Marks Total) &amp; T-Shaped Ownership</h2>
     <table>
       <thead>
         <tr>
           <th>Rubric Component</th>
           <th>Weight</th>
           <th>What Evaluators Look For</th>
-          <th>Owner</th>
+          <th>Primary Pillar Lead (Plus E2E Case)</th>
         </tr>
       </thead>
       <tbody>
@@ -99,31 +99,31 @@
           <td><strong>1. Problem Formulation &amp; CONOPS</strong></td>
           <td><strong>15%</strong></td>
           <td>3 journeys, 4 personas, HITL posture, must-not-do bounds, structured/unstructured mapping, batch/on-demand/event-driven modes, measurable Business + ML + NFR metrics.</td>
-          <td>Member 1</td>
+          <td><strong>Member 1</strong> (CONOPS + Vector/KT Reconciler + Case 1 Onboarding E2E)</td>
         </tr>
         <tr>
           <td><strong>2. Data Pipeline &amp; Quality Gates</strong></td>
           <td><strong>30%</strong></td>
           <td>Bronze/Silver/OLAP/Vector/OLTP layers, 3+1 data categories (incl. adhoc KT/transcripts), Week-1 unsaid reconciliation with provenance, Pass vs Quarantine gates, PII masking, RBAC &amp; India DPDP Act controls.</td>
-          <td>Member 2</td>
+          <td><strong>Member 4</strong> (Bronze/Silver/OLAP/OLTP + Quality Gates/DPDP/RBAC + Case 4 Quarantine) &amp; <strong>Member 1</strong> (Vector Store/KT Reconciler)</td>
         </tr>
         <tr>
           <td><strong>3. Feature Store &amp; Skew/Leakage Prevention</strong></td>
           <td><strong>20%</strong></td>
           <td>Shared offline/online feature logic across all 3 tracks (fitment/gap, stack delta, capacity), metadata registry, verified parity (no skew), point-in-time leakage prevention, and fairness parity checks.</td>
-          <td>Member 3</td>
+          <td><strong>Member 2</strong> (Unified Feature Store + Skew/Leakage/Fairness + HITL + Case 2 Promotion E2E)</td>
         </tr>
         <tr>
           <td><strong>4. Plan, Evaluation &amp; Schedule Engine</strong></td>
           <td><strong>20%</strong></td>
           <td>Prerequisite-ordered DAG plans for Cases 1–3, attached hands-on rubrics with SME reviewer &amp; pass threshold, live event-driven schedule recalculation (6.0 &rarr; 1.5 hrs/wk) with versioned v1&rarr;v2 timeline diff.</td>
-          <td>Member 4</td>
+          <td><strong>Member 3</strong> (DAG Plan + Rubric + Schedule Diff Engine + Case 3 PoC E2E)</td>
         </tr>
         <tr>
           <td><strong>5. Versioning, Orchestration &amp; Demo</strong></td>
           <td><strong>15%</strong></td>
           <td>Dataset/feature/rule/plan versioning &amp; rollback, end-to-end automated DAG orchestrator + stage logs, drift monitoring triggers, clear tool justification, &le; 5-min smooth demo + PDF report.</td>
-          <td>Member 5</td>
+          <td><strong>Member 5</strong> (DAG Orchestrator + Versioning/Drift + FastAPI/Streamlit UI + Cohort E2E)</td>
         </tr>
       </tbody>
     </table>

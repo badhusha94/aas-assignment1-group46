@@ -2,7 +2,7 @@
 
 **Course:** Architecting AI Systems (AIML ZG509) — BITS Pilani WILP  
 **Weightage:** EC1 (10 Marks)  
-**Team Size:** 5 Individual Contributors (2-Day Sprint)  
+**Team Size:** 5 Individual Contributors (T-Shaped 2-Day Sprint)  
 **GitHub Profile:** [https://github.com/badhusha94](https://github.com/badhusha94)
 
 ---
@@ -22,42 +22,30 @@ This repository implements an end-to-end **Data & Feature Pipeline + Working Pro
 
 | Pipeline Layer | Selected Technology | Course Alignment (`CS1–CS3`, `Session 4`) |
 |---|---|---|
-| **Validation & Quality Gates** | Python 3.10+ & **Pydantic v2** + Custom DPDP PII Scrubber | Schema, range, format, conflict & completeness checks (`T1 Ch. 5`) |
-| **Multi-Layer Storage** | **Bronze** (Raw JSON + SHA-256), **Silver** (Apache Parquet via PyArrow), **OLAP** (DuckDB), **OLTP** (SQLite/SQLAlchemy), **Vector/Doc Store** (TF-IDF / Cosine Index with provenance) | Data Lakes vs Warehouses, RDBMS/OLTP, Columnar Parquet, Vector Stores (`CS3 Slide 46–49`) |
-| **Unified Feature Store** | Shared Python `compute_features()` + Offline Parquet + Online SQLite/API + `feature_registry.json` | Eliminates training-serving skew; point-in-time `as_of_timestamp` prevents leakage (`CS3 Fig. M2-18`) |
+| **Validation & Quality Gates** | Python 3.10+ & **Pydantic v2** + Custom DPDP PII Scrubber & RBAC Policy | Schema, range, format, conflict & completeness checks (`T1 Ch. 5`) |
+| **Multi-Layer Storage** | **Bronze** (Raw JSON + SHA-256), **Silver** (Apache Parquet via PyArrow), **OLAP** (DuckDB), **OLTP** (SQLite/SQLAlchemy), **Vector/Doc Store** (`scikit-learn` TF-IDF / Cosine Index with provenance) | Data Lakes vs Warehouses, RDBMS/OLTP, Columnar Parquet, Vector Stores (`CS3 Slide 46–49`) |
+| **Unified Feature Store** | Shared Python `compute_features()` + Offline Parquet + Online SQLite + `feature_registry.json` | Eliminates training-serving skew; point-in-time `as_of_timestamp` prevents leakage (`CS3 Fig. M2-18`) |
 | **Plan & Schedule Engine** | Prerequisite DAG Topological Scheduler + Rubric Mapper + Event-Driven Timeline Recalculator | Top-down/hybrid decisioning with Human-in-the-Loop (HITL) approval (`CS2/CS3`) |
 | **Serving & Demo UI** | **FastAPI** REST API + **Streamlit** Interactive Demo Dashboard | Model serving as API (`CS3 Slide 58`) |
-| **Orchestration, Versioning & Drift** | Python DAG Orchestrator + Operations Store (`storage/ops/`) + Dataset/Plan Version Registry + PSI/Slippage Drift Monitor + Prometheus metrics | Pipeline Operations Store & Observability (`CS3 Fig. M2-20`), Git/DVC/MLflow concepts (`CS3 Slide 54`) |
+| **Orchestration, Versioning & Drift** | Python DAG Orchestrator + Operations Store (`storage/ops/`) + Dataset/Plan Version Registry + Drift Monitor + Prometheus `/metrics` | Pipeline Operations Store & Observability (`CS3 Fig. M2-20`), Git/DVC/MLflow concepts (`CS3 Slide 54`) |
 
 ---
 
-## 3. Team of 5 — Independent Ownership & Folder Structure
+## 3. T-Shaped Team Split (Vertical Journey + Shared Architecture Pillar)
 
-```text
-assignment1/
-├── contracts/                     # Shared Pydantic v2 data contracts (DO NOT break interfaces)
-│   └── schemas.py
-├── data/                          # Realistic synthetic datasets & adhoc KT/PoC documents
-│   ├── profiles/                  # Case 1, Case 2, Case 3, Case 4 + batch cohort
-│   ├── catalogues/                # Learning modules (with prerequisite DAG & rubrics) & Versioned JDs
-│   ├── schedules/                 # HRMS leave/shift/sprint feeds & disruption events
-│   └── adhoc_docs/                # Week-1 KT transcripts, Slack notes, PoC briefs
-├── docs/
-│   └── html/                      # Visual HTML guides to understand assignment, stack & 2-day plan
-├── members/
-│   ├── member1_conops_governance/ # [15%] CONOPS, 4 Personas, RBAC, HITL, DPDP Policy, Metrics
-│   ├── member2_ingestion_quality/ # [30%] Multi-source Ingestion, Bronze/Silver/OLAP/Vector/OLTP, Quality Gates & PII Scrubbing
-│   ├── member3_feature_store/     # [20%] Unified Feature Store, Fitment/Capacity Features, Skew/Leakage/Fairness Guards
-│   ├── member4_plan_schedule_engine/ # [20%] Prerequisite DAG Plan Generator, Rubric Mapper, Event-Driven Schedule Recalc
-│   └── member5_orchestration_demo_report/ # [15%] End-to-End DAG Orchestrator, Versioning, Drift Monitor, FastAPI/Streamlit UI, PDF Report
-├── storage/                       # Runtime multi-layer storage directories (gitignored artifacts)
-├── requirements.txt
-└── README.md
-```
+Every contributor owns **one complete end-to-end business case** (so everyone understands the full assignment!) **plus one core architecture pillar**:
+
+| Member | Vertical Business Journey (E2E) | Core Architecture Pillar | Folder & Branch |
+|---|---|---|---|
+| **Member 1** | **Case 1: New-Hire Onboarding** (`EMP-1001` Aarav) | **CONOPS + Unstructured Week-1 KT Reconciler & Vector Store** | `members/member1_onboarding_conops/` (`feat/member1-onboarding-conops`) |
+| **Member 2** | **Case 2: Internal Promotion** (`EMP-2042` Priya) | **Unified Feature Store + Skew/Leakage/Fairness + HITL Guard** | `members/member2_promotion_feature_store/` (`feat/member2-promotion-features`) |
+| **Member 3** | **Case 3: Work-Stack / PoC Shift** (`EMP-3088` Rohan) | **Prerequisite DAG Plan Generator + Rubric Mapper + Schedule Diff Engine** | `members/member3_poc_plan_schedule/` (`feat/member3-poc-plan-schedule`) |
+| **Member 4** | **Case 4: Adversarial Quarantine** (`EMP-9901..9903`) | **Bronze/Silver/OLAP/OLTP Storage + Quality Gates + DPDP PII & RBAC** | `members/member4_quarantine_storage_dq/` (`feat/member4-quarantine-storage-dq`) |
+| **Member 5** | **Production Cohort** (`batch_cohort.json`) | **DAG Orchestrator + Version/Rollback Registry + Drift Monitor + FastAPI/Streamlit UI** | `members/member5_orchestration_ui_drift/` (`feat/member5-orchestrator-ui`) |
 
 ---
 
-## 4. Quick Start
+## 4. Quick Start & Git Workflow
 
 ```bash
 # 1. Create & activate environment
@@ -72,17 +60,7 @@ python3 -m pytest
 open docs/html/index.html
 ```
 
----
-
-## 5. Git Workflow for the 5 Contributors
-
-1. Clone the repository from `https://github.com/badhusha94/<repo-name>.git`
-2. Each member creates their own feature branch:
-   - `git checkout -b feat/member1-conops`
-   - `git checkout -b feat/member2-ingestion-dq`
-   - `git checkout -b feat/member3-feature-store`
-   - `git checkout -b feat/member4-plan-engine`
-   - `git checkout -b feat/member5-orchestrator-ui`
-3. Work **inside your assigned `members/memberX_*/` folder** and import shared models from `contracts/schemas.py`.
-4. Never commit `team_prompts/` or lecture `.pptx`/`.docx`/`.pdf` files (already excluded in `.gitignore`).
-5. Open Pull Requests into `main` at Day 1 End (Interface Integration) and Day 2 Midday (Full Demo Freeze).
+1. Pull `main` and checkout your feature branch (`feat/memberX-...`).
+2. Work inside your assigned `members/memberX_*/` folder and import shared models from `contracts/schemas.py`.
+3. Never commit `team_prompts/` or lecture `.pptx`/`.docx`/`.pdf` files (already excluded in `.gitignore`).
+4. Merge via PRs at Day 1 End (Interface Integration) and Day 2 Midday (Demo Freeze).

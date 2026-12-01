@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3. 5-Member Split &amp; 2-Day Plan — AIML ZG509</title>
+  <title>3. T-Shaped Split &amp; 2-Day Plan — AIML ZG509</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,52 +18,57 @@
   </nav>
 
   <main>
-    <span class="badge warn">2-Day Parallel Sprint · 5 Independent Folders</span>
+    <span class="badge warn">T-Shaped Split · Every Member Owns an E2E Journey + Core Pillar</span>
     <h1>3. Team Task Split, Git Workflow &amp; Demo Storyboard</h1>
     <p class="lead">
-      Each contributor owns one complete rubric pillar in their own isolated folder, integrates via shared Pydantic models in <code>contracts/schemas.py</code>, and presents a 1-minute segment in the &le; 5-minute demo video.
+      Instead of isolating people into narrow horizontal silos, we use a <strong>T-Shaped Split</strong>: every member owns <strong>one complete end-to-end business case</strong> (so all 5 members master the full pipeline!) <strong>plus one shared architecture pillar</strong>.
     </p>
 
-    <h2>5-Contributor Ownership Matrix</h2>
+    <h2>Why This Split Makes Everyone Stronger &amp; Keeps Work Interesting</h2>
+    <div class="callout ok">
+      <strong>Every single contributor touches real data, AI/ML logic, governance, and live scheduling</strong> — nobody gets stuck doing "only documentation" or "only glue code". During the &le; 5-minute demo and viva, every member can walk through an engaging real employee story end-to-end!
+    </div>
+
+    <h2>5-Contributor T-Shaped Ownership Matrix</h2>
     <table>
       <thead>
         <tr>
           <th>Member &amp; Branch</th>
+          <th>Vertical Journey (End-to-End Story)</th>
+          <th>Shared Architecture Pillar</th>
           <th>Independent Folder</th>
-          <th>Core Deliverables</th>
-          <th>Rubric Weight</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Member 1</strong><br/><code>feat/member1-conops</code></td>
-          <td><code>members/member1_conops_governance/</code></td>
-          <td>CONOPS spec across all 3 tracks, 4-persona RBAC policy engine, HITL approval guard, DPDP compliance rules, Business/ML/NFR metrics JSON + CONOPS report section.</td>
-          <td><strong>15%</strong> + DPDP</td>
+          <td><strong>Member 1</strong><br/><code>feat/member1-onboarding-conops</code></td>
+          <td><strong>Case 1: New-Hire Onboarding</strong><br/>(<code>EMP-1001</code> Aarav Mehta + Week-1 unsaid KT rules + release crunch)</td>
+          <td>CONOPS &amp; Metrics (15%) + Unstructured KT/PoC Document Reconciler &amp; TF-IDF Vector Store</td>
+          <td><code>members/member1_onboarding_conops/</code></td>
         </tr>
         <tr>
-          <td><strong>Member 2</strong><br/><code>feat/member2-ingestion-dq</code></td>
-          <td><code>members/member2_ingestion_quality/</code></td>
-          <td>Multi-source ingestion + retries, Bronze/Silver Parquet/DuckDB OLAP/Vector/SQLite OLTP storage, Week-1 unsaid &amp; PoC doc reconciliation, Quality Gates (Pass vs Quarantine) &amp; PII Scrubber.</td>
-          <td><strong>30%</strong></td>
+          <td><strong>Member 2</strong><br/><code>feat/member2-promotion-features</code></td>
+          <td><strong>Case 2: Internal Promotion</strong><br/>(<code>EMP-2042</code> Priya Nair + L2&rarr;L3 JD + appraisals + 360 ARB prep)</td>
+          <td>Unified Feature Store (20%), Offline/Online Skew Parity, Leakage Guard, Shift/Leave Fairness &amp; HITL Guard</td>
+          <td><code>members/member2_promotion_feature_store/</code></td>
         </tr>
         <tr>
-          <td><strong>Member 3</strong><br/><code>feat/member3-feature-store</code></td>
-          <td><code>members/member3_feature_store/</code></td>
-          <td>Shared offline/online <code>compute_features()</code>, Fitment/Gap/Stack-Delta/Capacity features, Feature Metadata Registry, Skew parity verifier, Point-in-time Leakage Guard, Fairness Parity Auditor.</td>
-          <td><strong>20%</strong></td>
+          <td><strong>Member 3</strong><br/><code>feat/member3-poc-plan-schedule</code></td>
+          <td><strong>Case 3: Work-Stack / PoC Shift</strong><br/>(<code>EMP-3088</code> Rohan Kulkarni + Java&rarr;GenAI RAG PoC in 4 weeks)</td>
+          <td>Prerequisite DAG Plan Generator, SME Rubric Mapper &amp; Event-Driven Schedule Recalc Engine (20%)</td>
+          <td><code>members/member3_poc_plan_schedule/</code></td>
         </tr>
         <tr>
-          <td><strong>Member 4</strong><br/><code>feat/member4-plan-engine</code></td>
-          <td><code>members/member4_plan_schedule_engine/</code></td>
-          <td>Prerequisite DAG topological plan generator for Cases 1–3, Post-training Evaluation Rubric mapper (deliverable, threshold, SME), Event-Driven Schedule Recalculator (6.0 &rarr; 1.5 hrs/wk) emitting v1&rarr;v2 timeline diffs.</td>
-          <td><strong>20%</strong></td>
+          <td><strong>Member 4</strong><br/><code>feat/member4-quarantine-storage-dq</code></td>
+          <td><strong>Case 4: Adversarial Quarantine</strong><br/>(<code>EMP-9901..9903</code>: PII leaks, deprecated JDs, conflicts, missing consent)</td>
+          <td>Bronze/Silver Parquet/DuckDB OLAP/SQLite OLTP Storage + Quality Gates + DPDP PII Scrubber &amp; RBAC (30%)</td>
+          <td><code>members/member4_quarantine_storage_dq/</code></td>
         </tr>
         <tr>
           <td><strong>Member 5</strong><br/><code>feat/member5-orchestrator-ui</code></td>
-          <td><code>members/member5_orchestration_demo_report/</code></td>
-          <td>End-to-End DAG Orchestrator + Ops Store logs, SHA-256 Dataset/Feature/Plan Version Registry &amp; rollback, Drift Monitor, FastAPI + Streamlit Demo UI, Master PDF Report assembly.</td>
-          <td><strong>15%</strong></td>
+          <td><strong>Production Batch Cohort</strong><br/>(<code>batch_cohort.json</code> cohort sweeps, drift &amp; rollback scenarios)</td>
+          <td>DAG Orchestrator, SHA-256 Version/Rollback Registry, Drift Monitor, FastAPI + Streamlit UI &amp; PDF Report (15%)</td>
+          <td><code>members/member5_orchestration_ui_drift/</code></td>
         </tr>
       </tbody>
     </table>
@@ -72,39 +77,37 @@
     <div class="grid">
       <div class="card">
         <span class="badge">Day 1 · Morning (Hours 1–4)</span>
-        <h3>Setup &amp; Contract Alignment</h3>
+        <h3>Full-Team Alignment &amp; Setup</h3>
         <ul>
-          <li>All 5 members clone repo, read the 3 HTML guides, create their feature branches, and run <code>pytest</code> on starter contracts.</li>
-          <li>Inspect your assigned inputs in <code>data/</code> and read your local prompt in <code>team_prompts/</code> (kept local, never pushed).</li>
+          <li>All 5 members read the 3 HTML guides, inspect <code>contracts/schemas.py</code> &amp; <code>data/</code>, checkout their feature branch, and run <code>pytest</code>.</li>
+          <li>Read your personal local prompt in <code>team_prompts/</code> (kept local, never pushed).</li>
         </ul>
       </div>
       <div class="card">
         <span class="badge ok">Day 1 · Afternoon/Evening (Hours 5–10)</span>
-        <h3>Independent Module Build</h3>
+        <h3>Build Your Pillar + Your E2E Case</h3>
         <ul>
-          <li>M1 builds RBAC/DPDP policy &amp; CONOPS artifacts.</li>
-          <li>M2 builds Bronze/Silver/DuckDB/Vector/OLTP + Quality Gate &amp; PII Masker.</li>
-          <li>M3 builds Unified Feature Store + Skew/Leakage/Fairness checks.</li>
-          <li>M4 builds DAG Plan Generator + Rubric Mapper + Schedule Diff Engine.</li>
-          <li>M5 builds Orchestrator skeleton, Version Registry, FastAPI &amp; Streamlit shell.</li>
+          <li><strong>M1:</strong> CONOPS + Vector Store + Week-1 KT Reconciler + Case 1 E2E runner.</li>
+          <li><strong>M2:</strong> Feature Store + Skew/Leakage/Fairness + HITL Guard + Case 2 E2E runner.</li>
+          <li><strong>M3:</strong> DAG Plan + Rubric Mapper + Schedule Diff Engine + Case 3 E2E runner.</li>
+          <li><strong>M4:</strong> Bronze/Silver/DuckDB/OLTP + PII Scrubber + RBAC + Case 4 Quarantine test.</li>
+          <li><strong>M5:</strong> DAG Orchestrator + Version/Drift Engine + FastAPI &amp; Streamlit 5-tab UI shell.</li>
         </ul>
       </div>
       <div class="card">
         <span class="badge warn">Day 2 · Morning (Hours 11–16)</span>
-        <h3>Integration PRs &amp; End-to-End Run</h3>
+        <h3>Integration &amp; Live End-to-End Run</h3>
         <ul>
-          <li>Merge all 5 feature branches into <code>main</code> via PRs.</li>
-          <li>Run full orchestrator across Cases 1–4 + Cohort + Disruption Events.</li>
-          <li>Capture before/after outputs, logs, and screenshots for the PDF report.</li>
+          <li>Merge all 5 branches into <code>main</code> via PRs; wire live M1–M4 functions into M5's Orchestrator &amp; Streamlit UI.</li>
+          <li>Run full end-to-end pipeline across Cases 1–4 + Cohort + Disruption Events; capture outputs &amp; screenshots.</li>
         </ul>
       </div>
       <div class="card">
         <span class="badge danger">Day 2 · Afternoon (Hours 17–22)</span>
         <h3>PDF Report &amp; &le; 5-Min Video Demo</h3>
         <ul>
-          <li>Compile Architecture &amp; Pipeline Report (PDF, under 8 MB bundle limit).</li>
-          <li>Dry-run and record the 4 min 45 sec team walkthrough video.</li>
-          <li>Final check: clean zip/Drive bundle, verify all evaluation criteria.</li>
+          <li>Each member writes 1 crisp subsection for their journey + pillar into the Architecture &amp; Pipeline PDF Report (&le; 8 MB bundle).</li>
+          <li>Rehearse and record the 4 min 45 sec demo video with each member presenting their story live!</li>
         </ul>
       </div>
     </div>
@@ -115,34 +118,34 @@
         <tr>
           <th>Timestamp</th>
           <th>Speaker</th>
-          <th>What to Show on Screen</th>
+          <th>Live Story &amp; Architecture Proof Shown</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>0:00 – 0:55</strong></td>
-          <td>Member 1</td>
-          <td>Architecture overview + 3 journeys (Onboarding, Promotion, Work-Stack PoC) + RBAC persona switcher proving Employee cannot see raw 360 notes and AI never auto-approves promotions.</td>
+          <td><strong>Member 1</strong></td>
+          <td><strong>Problem Framing &amp; Case 1 (Aarav Onboarding):</strong> Introduce CONOPS &amp; 3 journeys; show Week-1 unsaid KT transcript reconciled via Vector Store into Aarav's onboarding requirements (<code>finops_dp_</code>, Monday CAB).</td>
         </tr>
         <tr>
           <td><strong>0:55 – 1:55</strong></td>
-          <td>Member 2</td>
-          <td>Run Ingestion &amp; Quality Gate: Cases 1–3 PASS into Bronze/Silver Parquet/DuckDB/Vector/OLTP with Week-1 unsaid notes reconciled; Case 4 is QUARANTINED with Aadhaar/PAN/phone masked &amp; exact failure codes.</td>
+          <td><strong>Member 4</strong></td>
+          <td><strong>Trust, Storage &amp; Case 4 Quarantine:</strong> Run Ingestion &amp; Quality Gates — Cases 1–3 PASS into Bronze &rarr; Silver Parquet &rarr; DuckDB/OLTP while Case 4 is QUARANTINED (Aadhaar/PAN masked, deprecated JD &amp; contradictions caught); toggle RBAC persona views.</td>
         </tr>
         <tr>
-          <td><strong>1:55 – 2:45</strong></td>
-          <td>Member 3</td>
-          <td>Inspect Feature Store &amp; Registry: show offline Parquet vs online OLTP parity check (0.000000 skew), point-in-time leakage rejection of <code>future_*</code> fields, and shift/leave fairness parity.</td>
+          <td><strong>1:55 – 2:50</strong></td>
+          <td><strong>Member 2</strong></td>
+          <td><strong>Unified Feature Store &amp; Case 2 (Priya Promotion):</strong> Show Priya's L2&rarr;L3 readiness gap &amp; HITL promotion guard ("never auto-approves"), verify 0.000000 offline/online skew parity, <code>future_*</code> leakage rejection, and shift/leave fairness parity.</td>
         </tr>
         <tr>
-          <td><strong>2:45 – 3:50</strong></td>
-          <td>Member 4</td>
-          <td>Show prerequisite-ordered Plans &amp; SME Evaluation Rubrics for Cases 1–3, then click <strong>Trigger Release Crunch (6.0 &rarr; 1.5 hrs/wk)</strong> live to display the instant <code>v1 &rarr; v2</code> Timeline Diff with prerequisites intact.</td>
+          <td><strong>2:50 – 3:50</strong></td>
+          <td><strong>Member 3</strong></td>
+          <td><strong>Plans, Rubrics &amp; Case 3 (Rohan PoC) + Live Disruption:</strong> Show prerequisite-ordered plans &amp; SME rubrics across Cases 1–3, then click <strong>Trigger Release Crunch (6.0 &rarr; 1.5 hrs/wk)</strong> live to display the instant <code>v1 &rarr; v2</code> Timeline Diff!</td>
         </tr>
         <tr>
           <td><strong>3:50 – 4:45</strong></td>
-          <td>Member 5</td>
-          <td>Show end-to-end Orchestrator stage logs, SHA-256 dataset/plan version lineage + rollback capability, Drift Monitor alert (JD/slippage), and closing NFR/Rubric summary.</td>
+          <td><strong>Member 5</strong></td>
+          <td><strong>Production Cohort, Orchestrator, Versioning &amp; Drift:</strong> Show end-to-end DAG execution logs in Pipeline Operations Store, SHA-256 dataset/plan lineage + <code>v2 &rarr; v1</code> rollback, Drift Monitor alert, and NFR/Rubric summary.</td>
         </tr>
       </tbody>
     </table>
