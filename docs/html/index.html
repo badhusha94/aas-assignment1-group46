@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIML ZG509 Assignment 1 — Team Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand">AIML ZG509 · Assignment 1 Team Hub</div>
+    <div class="links">
+      <a class="active" href="index.html">Home</a>
+      <a href="01_assignment_overview_and_rubric.html">1. Assignment &amp; Rubric</a>
+      <a href="02_architecture_and_tech_stack.html">2. Architecture &amp; Stack</a>
+      <a href="03_team_split_and_2day_plan.html">3. 5-Way Split &amp; 2-Day Plan</a>
+    </div>
+  </nav>
+
+  <main>
+    <span class="badge">BITS Pilani WILP · Architecting AI Systems · EC1 (10 Marks)</span>
+    <h1>End-to-End Data &amp; Feature Pipeline for an AI-Enabled L&amp;D System</h1>
+    <p class="lead">
+      Onboarding Hub for our 5-person team. Read these 3 concise guides before writing code so every member understands the full system, scores 10/10 on the rubric, and delivers a crisp &le; 5-minute demo.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge">Guide 1</span>
+        <h3>Assignment &amp; Rubric Breakdown</h3>
+        <p>Understand the 3 employee journeys, Case 4 quarantine test, CONOPS &amp; India DPDP guardrails, and exact 15/30/20/20/15 rubric scoring rules.</p>
+        <a href="01_assignment_overview_and_rubric.html" style="color:var(--accent);">Open Guide 1 &rarr;</a>
+      </div>
+      <div class="card">
+        <span class="badge ok">Guide 2</span>
+        <h3>Architecture &amp; Course-Aligned Stack</h3>
+        <p>Full Bronze &rarr; Silver &rarr; OLAP/Vector/OLTP &rarr; Unified Feature Store &rarr; Plan &amp; Schedule Engine blueprint aligned with CS1–CS3 &amp; Session 4.</p>
+        <a href="02_architecture_and_tech_stack.html" style="color:var(--accent);">Open Guide 2 &rarr;</a>
+      </div>
+      <div class="card">
+        <span class="badge warn">Guide 3</span>
+        <h3>5-Member Split &amp; 2-Day Execution</h3>
+        <p>Independent folders, Git branching under <code>badhusha94</code>, Hour-by-Hour 2-Day Sprint Plan, and the 5-minute Demo Recording Script.</p>
+        <a href="03_team_split_and_2day_plan.html" style="color:var(--accent);">Open Guide 3 &rarr;</a>
+      </div>
+    </div>
+
+    <h2>Quick Map of Synthetic Starter Data (Ready in <code>data/</code>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Case / File</th>
+          <th>Employee / Persona</th>
+          <th>Pipeline Behavior Expected</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>data/profiles/case1_newhire_onboarding.json</code><br/>+ <code>data/adhoc_docs/week1_kt_transcript_emp1001.md</code></td>
+          <td><strong>Aarav Mehta</strong> (<code>EMP-1001</code>)<br/>New-Hire Data &amp; AI Platform Engineer</td>
+          <td><span class="badge ok">PASS</span> Reconciles Week-1 unsaid expectations (<code>finops_dp_</code> DAG prefix, Monday CAB, cost tags) with <code>JD-DE-L2 v2026.1</code>; generates prerequisite-ordered plan; shifts smoothly on <code>EVT-CRUNCH-1001</code> (6.0 &rarr; 1.5 hrs/wk).</td>
+        </tr>
+        <tr>
+          <td><code>data/profiles/case2_internal_promotion.json</code><br/>+ <code>data/adhoc_docs/promotion_360_meeting_note_emp2042.txt</code></td>
+          <td><strong>Priya Nair</strong> (<code>EMP-2042</code>)<br/>L2 Engineer &rarr; L3 Senior AI Architect</td>
+          <td><span class="badge ok">PASS</span> Evaluates delta between <code>JD-DE-L2</code> and <code>JD-ARCH-L3</code> + appraisals + 360 notes; generates ADR/DR-FinOps/ARB defense plan; HITL ARB approval strictly preserved.</td>
+        </tr>
+        <tr>
+          <td><code>data/profiles/case3_workstack_poc_shift.json</code><br/>+ <code>data/adhoc_docs/poc_architecture_brief_emp3088.md</code></td>
+          <td><strong>Rohan Kulkarni</strong> (<code>EMP-3088</code>)<br/>Java/Spring &rarr; 4-Week GenAI RAG PoC</td>
+          <td><span class="badge ok">PASS</span> Captures high stack delta &amp; tight 4-week PoC urgency; prioritizes FastAPI + Vector DB + RAG Eval; recalculates cleanly on <code>EVT-POC-3088</code>.</td>
+        </tr>
+        <tr>
+          <td><code>data/profiles/case4_malformed_quarantine.json</code></td>
+          <td><code>EMP-9901</code>, <code>EMP-9902</code>, <code>EMP-9903</code><br/>Intentionally Malformed Records</td>
+          <td><span class="badge danger">QUARANTINED</span> Masks exposed Aadhaar/PAN/phone/email PII, flags missing/deprecated JD versions, catches appraisal-vs-gap contradiction, blocks missing DPDP consent, and detects missing schedule feed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout ok">
+      <strong>Submission Checklist Target (Max 8 MB Bundle or Drive Link):</strong>
+      (1) Organized Prototype Assets by pipeline stage, (2) Architecture &amp; Pipeline Report (PDF), (3) &le; 5-minute Demo Video showing Quality Gates (Pass vs Quarantine), Plans &amp; Rubrics for Cases 1–3, and Live Schedule Disruption Recalculation.
+    </div>
+
+    <footer>
+      AIML ZG509 · Team Hub · Open locally in any browser (zero external dependencies).
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "cohort_records": [
+    {
+      "record_id": "REC-5001",
+      "employee_id": "EMP-5001",
+      "full_name": "Sneha Iyer",
+      "track": "new_hire_onboarding",
+      "role_title": "Data & AI Platform Engineer (L2)",
+      "target_jd_id": "JD-DE-L2",
+      "target_jd_version": "v2026.1",
+      "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+      "skills": {"python": 3.8, "sql": 4.1, "apache_airflow": 2.9, "feature_store": 2.0, "kubernetes_observability": 2.2, "dpdp_data_governance": 2.5},
+      "interview_positives": ["Strong SQL", "Clean Airflow exposure"],
+      "interview_gaps": ["Feature store skew safeguards"],
+      "week1_unsaid_notes": ["Rotational night support shift week 2"],
+      "pii_consent_granted": true,
+      "raw_metadata": {"future_post_training_score": 4.6, "future_promotion_outcome": "APPROVED"}
+    },
+    {
+      "record_id": "REC-5002",
+      "employee_id": "EMP-5002",
+      "full_name": "Karthik Subramanian",
+      "track": "internal_promotion",
+      "role_title": "Senior Data Engineer (L2)",
+      "current_jd_id": "JD-DE-L2",
+      "current_jd_version": "v2026.1",
+      "target_jd_id": "JD-ARCH-L3",
+      "target_jd_version": "v2026.1",
+      "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+      "skills": {"python": 4.3, "feature_store": 3.6, "dpdp_data_governance": 3.4, "system_architecture_tradeoffs": 2.8, "multi_region_dr_finops": 2.5, "llm_rag_governance": 2.3, "executive_stakeholder_comms": 2.9},
+      "appraisal_ratings": [4.3, 4.4],
+      "feedback_360_notes": ["Strong architecture mentorship; needs DR FinOps depth"],
+      "pii_consent_granted": true,
+      "raw_metadata": {"future_post_training_score": 4.4, "future_promotion_outcome": "PENDING"}
+    },
+    {
+      "record_id": "REC-5003",
+      "employee_id": "EMP-5003",
+      "full_name": "Meera Deshmukh",
+      "track": "workstack_poc_shift",
+      "role_title": "MLOps Engineer -> PoC Lead",
+      "current_jd_id": "JD-DE-L2",
+      "current_jd_version": "v2026.1",
+      "target_jd_id": "JD-POC-GENAI",
+      "target_jd_version": "v2026.1",
+      "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+      "skills": {"python": 4.1, "docker_deployment": 4.2, "fastapi": 3.0, "vector_databases": 2.1, "rag_evaluation": 1.6, "llm_rag_governance": 2.0},
+      "poc_brief_text": "Rapid RAG evaluation & container hardening PoC.",
+      "poc_deadline": "2026-12-20",
+      "pii_consent_granted": true,
+      "raw_metadata": {"future_post_training_score": 4.5, "future_poc_outcome": "SHIPPED"}
+    }
+  ]
+}

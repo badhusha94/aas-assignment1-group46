@@ -1,0 +1,10 @@
+Promotion 360 & Mentor Calibration Meeting Note — EMP-2042 (Priya Nair)
+Source: H1-2027 Pre-ARB Mentor Check-In
+Captured: 2026-11-24T09:25:00+05:30
+
+Summary:
+- Past 3 appraisals (4.2, 4.5, 4.4) confirm top-decile pipeline delivery and mentoring.
+- Gap 1: Architecture Review Board (ARB) panelists noted Priya dives into Spark/SQL internals before framing SLA, RTO/RPO, and FinOps cost trade-offs.
+- Gap 2: Needs hands-on ADR on Multi-Region DR FinOps for AI serving endpoints.
+- Gap 3: Needs formal enterprise LLM/RAG governance & DPDP RBAC design readiness before L3 promotion sign-off.
+Note: Human ARB & Reporting Manager retain sole promotion approval authority; AI system only recommends targeted upskilling & rubric evidence.

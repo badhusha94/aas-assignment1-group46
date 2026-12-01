@@ -1,0 +1,64 @@
+{
+  "schedule_feeds": [
+    {
+      "employee_id": "EMP-1001",
+      "as_of_timestamp": "2026-11-24T09:00:00+05:30",
+      "base_weekly_learning_hours": 6.0,
+      "rotational_shift_flag": false,
+      "approved_leave_days": 0,
+      "high_load_windows": [
+        {"label": "Sprint 24 Integration Freeze", "start": "2026-12-14", "end": "2026-12-18"}
+      ],
+      "effective_weekly_hours": 6.0
+    },
+    {
+      "employee_id": "EMP-2042",
+      "as_of_timestamp": "2026-11-24T09:00:00+05:30",
+      "base_weekly_learning_hours": 6.0,
+      "rotational_shift_flag": false,
+      "approved_leave_days": 1,
+      "high_load_windows": [
+        {"label": "Quarter-End FinOps Audit", "start": "2026-12-21", "end": "2026-12-24"}
+      ],
+      "effective_weekly_hours": 6.0
+    },
+    {
+      "employee_id": "EMP-3088",
+      "as_of_timestamp": "2026-11-24T09:00:00+05:30",
+      "base_weekly_learning_hours": 8.0,
+      "rotational_shift_flag": false,
+      "approved_leave_days": 0,
+      "high_load_windows": [
+        {"label": "PoC Executive Check-In", "start": "2026-12-11", "end": "2026-12-11"}
+      ],
+      "effective_weekly_hours": 8.0
+    },
+    {
+      "employee_id": "EMP-5001",
+      "as_of_timestamp": "2026-11-24T09:00:00+05:30",
+      "base_weekly_learning_hours": 6.0,
+      "rotational_shift_flag": true,
+      "approved_leave_days": 2,
+      "high_load_windows": [],
+      "effective_weekly_hours": 4.5
+    },
+    {
+      "employee_id": "EMP-5002",
+      "as_of_timestamp": "2026-11-24T09:00:00+05:30",
+      "base_weekly_learning_hours": 6.0,
+      "rotational_shift_flag": true,
+      "approved_leave_days": 0,
+      "high_load_windows": [],
+      "effective_weekly_hours": 5.0
+    },
+    {
+      "employee_id": "EMP-5003",
+      "as_of_timestamp": "2026-11-24T09:00:00+05:30",
+      "base_weekly_learning_hours": 6.0,
+      "rotational_shift_flag": false,
+      "approved_leave_days": 4,
+      "high_load_windows": [],
+      "effective_weekly_hours": 3.5
+    }
+  ]
+}

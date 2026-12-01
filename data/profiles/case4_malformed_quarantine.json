@@ -1,0 +1,74 @@
+{
+  "malformed_records": [
+    {
+      "record_id": "REC-4001",
+      "employee_id": "EMP-9901",
+      "full_name": "Vikram Rao",
+      "track": "new_hire_onboarding",
+      "role_title": "Data Engineer",
+      "current_jd_id": null,
+      "current_jd_version": null,
+      "target_jd_id": "JD-DE-L2",
+      "target_jd_version": null,
+      "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+      "skills": {
+        "python": 3.5,
+        "sql": 3.8
+      },
+      "resume_summary": "Contact: vikram.personal99@gmail.com, Phone: +91-9845012345, Aadhaar: 4821-9302-1184, PAN: ABCDE1234F. Worked on Spark ETL.",
+      "interview_positives": ["Good communication"],
+      "interview_gaps": ["Needs Airflow ramp-up"],
+      "week1_unsaid_notes": ["Reach out on personal number +91-9845012345 for legacy credentials"],
+      "appraisal_ratings": [],
+      "feedback_360_notes": [],
+      "pii_consent_granted": true,
+      "raw_metadata": {
+        "source": "manual_csv_upload",
+        "expected_gate_outcome": "QUARANTINE: Missing target_jd_version + Exposed Aadhaar/PAN/Phone/Email PII"
+      }
+    },
+    {
+      "record_id": "REC-4002",
+      "employee_id": "EMP-9902",
+      "full_name": "Neha Verma",
+      "track": "internal_promotion",
+      "role_title": "Data Engineer -> Architect",
+      "current_jd_id": "JD-DE-L2-LEGACY",
+      "current_jd_version": "v2024.0-DEPRECATED",
+      "target_jd_id": "JD-ARCH-L3",
+      "target_jd_version": "v2024.0-DEPRECATED",
+      "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+      "skills": {
+        "python": 4.0
+      },
+      "resume_summary": "Internal promotion nomination.",
+      "interview_positives": [],
+      "interview_gaps": ["Contradictory flag: Fails basic SQL and Python fundamentals; probation risk"],
+      "week1_unsaid_notes": [],
+      "appraisal_ratings": [4.9, 4.9],
+      "feedback_360_notes": ["Do not recommend promotion; severe technical readiness conflict"],
+      "pii_consent_granted": true,
+      "raw_metadata": {
+        "source": "legacy_hr_dump",
+        "expected_gate_outcome": "QUARANTINE: Deprecated JD version + Sharp feedback contradiction + Missing HRMS schedule feed"
+      }
+    },
+    {
+      "record_id": "REC-4003",
+      "employee_id": "EMP-9903",
+      "full_name": "Anonymous Candidate",
+      "track": "workstack_poc_shift",
+      "role_title": "PoC Engineer",
+      "target_jd_id": "",
+      "target_jd_version": "v2026.1",
+      "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+      "skills": {},
+      "resume_summary": "Missing consent and target JD.",
+      "pii_consent_granted": false,
+      "raw_metadata": {
+        "source": "unverified_webhook",
+        "expected_gate_outcome": "QUARANTINE: DPDP consent false + empty target_jd_id + empty skills"
+      }
+    }
+  ]
+}

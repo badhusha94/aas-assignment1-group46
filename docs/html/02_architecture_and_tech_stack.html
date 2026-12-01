@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Architecture &amp; Tech Stack — AIML ZG509</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand">AIML ZG509 · Assignment 1 Team Hub</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="01_assignment_overview_and_rubric.html">1. Assignment &amp; Rubric</a>
+      <a class="active" href="02_architecture_and_tech_stack.html">2. Architecture &amp; Stack</a>
+      <a href="03_team_split_and_2day_plan.html">3. 5-Way Split &amp; 2-Day Plan</a>
+    </div>
+  </nav>
+
+  <main>
+    <span class="badge ok">Aligned with CS1, CS2, CS3 &amp; Session 4</span>
+    <h1>2. End-to-End Architecture &amp; Technology Decisions</h1>
+    <p class="lead">
+      Every tool and architectural layer directly maps to the BITS Pilani <em>Architecting AI Systems</em> reference blueprint (<code>T1 Ch. 5–6</code>, <code>T2 Ch. 1, 3</code>, <code>R1 Ch. 3, 8, 10</code>, <code>CS3 Fig. M2-18 &amp; M2-20</code>).
+    </p>
+
+    <h2>End-to-End Pipeline Architecture Diagram</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1040 430" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+          </marker>
+        </defs>
+
+        <!-- Stage 1: Sources -->
+        <rect x="15" y="25" width="175" height="235" rx="8" fill="#1e293b" stroke="#475569" />
+        <text x="102" y="48" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">1. DATA SOURCES (3+1)</text>
+        <rect x="27" y="62" width="150" height="38" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="102" y="85" fill="#e2e8f0" font-size="11" text-anchor="middle">Profiles, Resumes, 360</text>
+        <rect x="27" y="108" width="150" height="38" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="102" y="131" fill="#e2e8f0" font-size="11" text-anchor="middle">JDs &amp; Module Rubrics</text>
+        <rect x="27" y="154" width="150" height="38" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="102" y="177" fill="#e2e8f0" font-size="11" text-anchor="middle">HRMS Leave / Shifts</text>
+        <rect x="27" y="200" width="150" height="44" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="102" y="219" fill="#e2e8f0" font-size="11" text-anchor="middle">Adhoc KT Transcripts</text>
+        <text x="102" y="234" fill="#94a3b8" font-size="10" text-anchor="middle">&amp; Week-1 Unsaid / PoCs</text>
+
+        <!-- Arrow 1 -> 2 -->
+        <line x1="190" y1="130" x2="225" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+        <!-- Stage 2: Bronze + Quality Gates + DPDP -->
+        <rect x="228" y="25" width="195" height="235" rx="8" fill="#1e293b" stroke="#38bdf8" />
+        <text x="325" y="48" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">2. BRONZE + QUALITY GATE</text>
+        <rect x="242" y="62" width="167" height="44" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="325" y="81" fill="#e2e8f0" font-size="11" text-anchor="middle">Raw Drop + SHA-256</text>
+        <text x="325" y="96" fill="#94a3b8" font-size="10" text-anchor="middle">Retries &amp; Provenance</text>
+        <rect x="242" y="116" width="167" height="58" rx="5" fill="#0f172a" stroke="#34d399" />
+        <text x="325" y="136" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">Pydantic + DPDP Scrubber</text>
+        <text x="325" y="152" fill="#cbd5e1" font-size="10" text-anchor="middle">Schema, JD Ver, Conflicts</text>
+        <text x="325" y="166" fill="#cbd5e1" font-size="10" text-anchor="middle">Mask Aadhaar/PAN/Phone</text>
+        <rect x="242" y="186" width="167" height="58" rx="5" fill="#2a1215" stroke="#f87171" />
+        <text x="325" y="206" fill="#f87171" font-size="11" font-weight="700" text-anchor="middle">QUARANTINE GATE</text>
+        <text x="325" y="222" fill="#fecaca" font-size="10" text-anchor="middle">Case 4 Blocked + Alert</text>
+        <text x="325" y="236" fill="#fecaca" font-size="10" text-anchor="middle">storage/quarantine/</text>
+
+        <!-- Arrow 2 -> 3 -->
+        <line x1="423" y1="130" x2="458" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+        <!-- Stage 3: Multi-Layer Storage + Feature Store -->
+        <rect x="461" y="25" width="215" height="235" rx="8" fill="#1e293b" stroke="#818cf8" />
+        <text x="568" y="48" fill="#818cf8" font-size="12" font-weight="700" text-anchor="middle">3. STORAGE &amp; FEATURE STORE</text>
+        <rect x="475" y="62" width="187" height="44" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="568" y="81" fill="#e2e8f0" font-size="11" text-anchor="middle">Silver Parquet + DuckDB OLAP</text>
+        <text x="568" y="96" fill="#94a3b8" font-size="10" text-anchor="middle">Vector Store (JDs/KT) + SQLite OLTP</text>
+        <rect x="475" y="116" width="187" height="68" rx="5" fill="#0f172a" stroke="#818cf8" />
+        <text x="568" y="136" fill="#a5b4fc" font-size="11" font-weight="700" text-anchor="middle">Unified Feature Logic</text>
+        <text x="568" y="152" fill="#cbd5e1" font-size="10" text-anchor="middle">compute_features() shared</text>
+        <text x="568" y="166" fill="#cbd5e1" font-size="10" text-anchor="middle">Offline Parquet == Online OLTP</text>
+        <text x="568" y="179" fill="#34d399" font-size="10" text-anchor="middle">Skew = 0 | Leakage &amp; Bias Guards</text>
+        <rect x="475" y="194" width="187" height="50" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="568" y="214" fill="#e2e8f0" font-size="11" text-anchor="middle">Feature Metadata Registry</text>
+        <text x="568" y="230" fill="#94a3b8" font-size="10" text-anchor="middle">as_of_timestamp + Shift Neutral</text>
+
+        <!-- Arrow 3 -> 4 -->
+        <line x1="676" y1="130" x2="711" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+        <!-- Stage 4: Plan, Rubric & Schedule Engine -->
+        <rect x="714" y="25" width="310" height="235" rx="8" fill="#1e293b" stroke="#34d399" />
+        <text x="869" y="48" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">4. PLAN, RUBRIC &amp; SCHEDULE ENGINE</text>
+        <rect x="728" y="62" width="282" height="48" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="869" y="82" fill="#e2e8f0" font-size="11" text-anchor="middle">Prerequisite DAG Topological Scheduler</text>
+        <text x="869" y="98" fill="#94a3b8" font-size="10" text-anchor="middle">Onboarding | Promotion | Work-Stack PoC</text>
+        <rect x="728" y="118" width="282" height="52" rx="5" fill="#0f172a" stroke="#334155" />
+        <text x="869" y="138" fill="#e2e8f0" font-size="11" text-anchor="middle">Post-Training Evaluation Rubric Mapper</text>
+        <text x="869" y="155" fill="#fbbf24" font-size="10" text-anchor="middle">Deliverable + Pass &ge;4.0/5 + SME + HITL Sign-Off</text>
+        <rect x="728" y="178" width="282" height="66" rx="5" fill="#0f172a" stroke="#fbbf24" />
+        <text x="869" y="198" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">Event-Driven Schedule Listener</text>
+        <text x="869" y="214" fill="#cbd5e1" font-size="10" text-anchor="middle">Crunch (6.0 &rarr; 1.5 hrs/wk) / PoC Shift / Leave</text>
+        <text x="869" y="230" fill="#34d399" font-size="10" text-anchor="middle">Emits Versioned Timeline Diff (v1 &rarr; v2)</text>
+
+        <!-- Bottom Bar: Orchestration, Ops Store, Versioning, FastAPI/Streamlit -->
+        <rect x="15" y="285" width="1009" height="125" rx="8" fill="#111827" stroke="#475569" />
+        <text x="520" y="308" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">5. ORCHESTRATION, VERSIONING, RBAC &amp; OBSERVABILITY PLANE (CS3 Fig. M2-20)</text>
+
+        <rect x="30" y="324" width="225" height="68" rx="6" fill="#1e293b" stroke="#334155" />
+        <text x="142" y="346" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">DAG Orchestrator</text>
+        <text x="142" y="363" fill="#cbd5e1" font-size="10" text-anchor="middle">Batch | On-Demand | Event-Driven</text>
+        <text x="142" y="379" fill="#94a3b8" font-size="10" text-anchor="middle">Retries + Stage Telemetry</text>
+
+        <rect x="275" y="324" width="230" height="68" rx="6" fill="#1e293b" stroke="#334155" />
+        <text x="390" y="346" fill="#818cf8" font-size="11" font-weight="700" text-anchor="middle">Version &amp; Lineage Registry</text>
+        <text x="390" y="363" fill="#cbd5e1" font-size="10" text-anchor="middle">SHA-256 Data + Feature + Rule Ver</text>
+        <text x="390" y="379" fill="#94a3b8" font-size="10" text-anchor="middle">Plan Rollback (v2 &rarr; v1)</text>
+
+        <rect x="525" y="324" width="235" height="68" rx="6" fill="#1e293b" stroke="#334155" />
+        <text x="642" y="346" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">Ops Store &amp; Drift Monitor</text>
+        <text x="642" y="363" fill="#cbd5e1" font-size="10" text-anchor="middle">JD Drift | Promo Bar | Slippage Rate</text>
+        <text x="642" y="379" fill="#94a3b8" font-size="10" text-anchor="middle">Prometheus /metrics + Canary Checks</text>
+
+        <rect x="780" y="324" width="230" height="68" rx="6" fill="#1e293b" stroke="#34d399" />
+        <text x="895" y="346" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">FastAPI + Streamlit Demo UI</text>
+        <text x="895" y="363" fill="#cbd5e1" font-size="10" text-anchor="middle">RBAC Views (4 Personas) + HITL</text>
+        <text x="895" y="379" fill="#94a3b8" font-size="10" text-anchor="middle">Live Crunch Recalc Button</text>
+      </svg>
+    </div>
+
+    <h2>Tool Choices &amp; Architectural Justification (Based on Class Materials)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Chosen Tool (Prototype)</th>
+          <th>Enterprise Production Equivalent</th>
+          <th>Why Best for This Assignment &amp; 2-Day Sprint</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Schema &amp; Quality Gates</strong></td>
+          <td>Pydantic v2 + Custom DPDP PII Scrubber</td>
+          <td>Great Expectations / Pandera + Presidio</td>
+          <td>Zero external server overhead; deterministic pass/quarantine routing; enforces strict contracts across all 5 members.</td>
+        </tr>
+        <tr>
+          <td><strong>Bronze / Silver / OLAP</strong></td>
+          <td>Immutable JSON + PyArrow Parquet + <strong>DuckDB</strong></td>
+          <td>S3 + Delta Lake / Iceberg + Snowflake / BigQuery</td>
+          <td>CS3 explicitly contrasts row JSON vs columnar Parquet &amp; OLAP; DuckDB runs SQL analytics directly over Parquet locally.</td>
+        </tr>
+        <tr>
+          <td><strong>OLTP Operational Store</strong></td>
+          <td><strong>SQLite + SQLAlchemy</strong></td>
+          <td>PostgreSQL</td>
+          <td>ACID transactions for active learning plans, versioned timeline diffs, and RBAC audit logs (`CS3 Slide 48`).</td>
+        </tr>
+        <tr>
+          <td><strong>Vector / Doc Store</strong></td>
+          <td><strong>Scikit-Learn TF-IDF / Cosine Index</strong> (+ optional ChromaDB hook)</td>
+          <td>Qdrant / Milvus / pgvector</td>
+          <td>100% deterministic offline semantic matching &amp; retrieval with zero API-key failures during live demo recording.</td>
+        </tr>
+        <tr>
+          <td><strong>Unified Feature Store</strong></td>
+          <td>Shared Python <code>compute_features()</code> + Offline Parquet + Online SQLite</td>
+          <td>Feast / Tecton</td>
+          <td>Implements CS3 Fig. M2-18 directly: single transformation path guarantees zero training-serving skew + point-in-time leakage guard.</td>
+        </tr>
+        <tr>
+          <td><strong>Serving &amp; Demo UI</strong></td>
+          <td><strong>FastAPI</strong> + <strong>Streamlit</strong></td>
+          <td>FastAPI on Kubernetes + React</td>
+          <td>FastAPI is explicitly listed in CS1 Slide 8 &amp; CS3 Slide 58; Streamlit visualizes Pass/Quarantine, RBAC, and live schedule diffs cleanly.</td>
+        </tr>
+        <tr>
+          <td><strong>Orchestration &amp; Ops</strong></td>
+          <td>Python DAG Orchestrator + JSONL Ops Store + Prometheus Metrics</td>
+          <td>Prefect / Airflow + MLflow + Prometheus/Grafana</td>
+          <td>Implements CS3 Fig. M2-20 Pipeline Operations Store with stage latencies, retries, SHA-256 lineage, and drift triggers.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>How We Guarantee Zero Skew, Zero Leakage, and Fairness Parity</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge ok">Zero Training-Serving Skew</span>
+        <h3>Single Feature Function</h3>
+        <p>Both batch materialization (Silver Parquet &rarr; Offline Feature Parquet) and real-time plan requests (Online OLTP/API) call the exact same <code>compute_features(profile, jd, schedule, docs)</code> function.</p>
+      </div>
+      <div class="card">
+        <span class="badge warn">Zero Data Leakage</span>
+        <h3>Point-in-Time Cutoff</h3>
+        <p>Every profile carries <code>as_of_timestamp</code>. Any field tagged <code>future_*</code> (e.g. <code>future_post_training_score</code>, <code>future_promotion_outcome</code>) is stripped and logged in <code>excluded_future_outcome_fields</code>.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Fairness Parity</span>
+        <h3>Shift &amp; Leave Neutralization</h3>
+        <p><code>rotational_shift_flag</code> and <code>approved_leave_days</code> adjust <em>calendar pacing</em> only — they are explicitly excluded from skill fitment, gap severity, and promotion readiness scores.</p>
+      </div>
+    </div>
+
+    <footer>
+      Next: <a href="03_team_split_and_2day_plan.html" style="color:var(--accent);">Guide 3: 5-Member Split, Git Workflow &amp; 2-Day Sprint Plan &rarr;</a>
+    </footer>
+  </main>
+</body>
+</html>

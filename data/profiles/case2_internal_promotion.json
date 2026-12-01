@@ -1,0 +1,40 @@
+{
+  "record_id": "REC-2042",
+  "employee_id": "EMP-2042",
+  "full_name": "Priya Nair",
+  "track": "internal_promotion",
+  "role_title": "Senior Data Engineer (L2) -> Target: Senior AI Systems Architect (L3)",
+  "current_jd_id": "JD-DE-L2",
+  "current_jd_version": "v2026.1",
+  "target_jd_id": "JD-ARCH-L3",
+  "target_jd_version": "v2026.1",
+  "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+  "skills": {
+    "python": 4.5,
+    "sql": 4.6,
+    "feature_store": 3.8,
+    "dpdp_data_governance": 3.1,
+    "system_architecture_tradeoffs": 2.4,
+    "multi_region_dr_finops": 2.1,
+    "llm_rag_governance": 2.0,
+    "executive_stakeholder_comms": 2.3
+  },
+  "resume_summary": "6 years internal tenure; led migration of 14 Bronze-Silver-OLAP pipelines and mentored 4 junior engineers.",
+  "interview_positives": [],
+  "interview_gaps": [],
+  "week1_unsaid_notes": [],
+  "appraisal_ratings": [4.2, 4.5, 4.4],
+  "feedback_360_notes": [
+    "Peer feedback: Deeply reliable execution owner for data pipelines and incident triage",
+    "Skip-level mentor note: Needs structured Architecture Decision Records (ADRs) quantifying multi-region DR FinOps trade-offs",
+    "Product VP 360 note: Technical depth is strong, but ARB presentations get lost in low-level implementation details rather than business SLA/ROI",
+    "Security lead 360 note: Needs formal LLM & RAG governance guardrails experience before leading GenAI platform reviews"
+  ],
+  "poc_brief_text": null,
+  "poc_deadline": null,
+  "pii_consent_granted": true,
+  "raw_metadata": {
+    "source": "hrms_promotion_nomination",
+    "promotion_cycle": "H1-2027"
+  }
+}

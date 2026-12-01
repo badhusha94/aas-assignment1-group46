@@ -1,0 +1,36 @@
+# NEVER push team prompts or course materials to GitHub
+team_prompts/
+*.pptx
+*.docx
+session 4.pdf
+
+# Python & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime generated storage layers (keep folder structure via .gitkeep)
+storage/bronze/*.json
+storage/bronze/*.jsonl
+storage/silver/*.parquet
+storage/silver/*.json
+storage/olap/*.duckdb
+storage/olap/*.db
+storage/oltp/*.db
+storage/vector/*
+storage/quarantine/*.json
+storage/ops/*.jsonl
+storage/ops/*.json
+mlruns/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

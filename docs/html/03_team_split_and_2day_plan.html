@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. 5-Member Split &amp; 2-Day Plan — AIML ZG509</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand">AIML ZG509 · Assignment 1 Team Hub</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="01_assignment_overview_and_rubric.html">1. Assignment &amp; Rubric</a>
+      <a href="02_architecture_and_tech_stack.html">2. Architecture &amp; Stack</a>
+      <a class="active" href="03_team_split_and_2day_plan.html">3. 5-Way Split &amp; 2-Day Plan</a>
+    </div>
+  </nav>
+
+  <main>
+    <span class="badge warn">2-Day Parallel Sprint · 5 Independent Folders</span>
+    <h1>3. Team Task Split, Git Workflow &amp; Demo Storyboard</h1>
+    <p class="lead">
+      Each contributor owns one complete rubric pillar in their own isolated folder, integrates via shared Pydantic models in <code>contracts/schemas.py</code>, and presents a 1-minute segment in the &le; 5-minute demo video.
+    </p>
+
+    <h2>5-Contributor Ownership Matrix</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Member &amp; Branch</th>
+          <th>Independent Folder</th>
+          <th>Core Deliverables</th>
+          <th>Rubric Weight</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Member 1</strong><br/><code>feat/member1-conops</code></td>
+          <td><code>members/member1_conops_governance/</code></td>
+          <td>CONOPS spec across all 3 tracks, 4-persona RBAC policy engine, HITL approval guard, DPDP compliance rules, Business/ML/NFR metrics JSON + CONOPS report section.</td>
+          <td><strong>15%</strong> + DPDP</td>
+        </tr>
+        <tr>
+          <td><strong>Member 2</strong><br/><code>feat/member2-ingestion-dq</code></td>
+          <td><code>members/member2_ingestion_quality/</code></td>
+          <td>Multi-source ingestion + retries, Bronze/Silver Parquet/DuckDB OLAP/Vector/SQLite OLTP storage, Week-1 unsaid &amp; PoC doc reconciliation, Quality Gates (Pass vs Quarantine) &amp; PII Scrubber.</td>
+          <td><strong>30%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Member 3</strong><br/><code>feat/member3-feature-store</code></td>
+          <td><code>members/member3_feature_store/</code></td>
+          <td>Shared offline/online <code>compute_features()</code>, Fitment/Gap/Stack-Delta/Capacity features, Feature Metadata Registry, Skew parity verifier, Point-in-time Leakage Guard, Fairness Parity Auditor.</td>
+          <td><strong>20%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Member 4</strong><br/><code>feat/member4-plan-engine</code></td>
+          <td><code>members/member4_plan_schedule_engine/</code></td>
+          <td>Prerequisite DAG topological plan generator for Cases 1–3, Post-training Evaluation Rubric mapper (deliverable, threshold, SME), Event-Driven Schedule Recalculator (6.0 &rarr; 1.5 hrs/wk) emitting v1&rarr;v2 timeline diffs.</td>
+          <td><strong>20%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Member 5</strong><br/><code>feat/member5-orchestrator-ui</code></td>
+          <td><code>members/member5_orchestration_demo_report/</code></td>
+          <td>End-to-End DAG Orchestrator + Ops Store logs, SHA-256 Dataset/Feature/Plan Version Registry &amp; rollback, Drift Monitor, FastAPI + Streamlit Demo UI, Master PDF Report assembly.</td>
+          <td><strong>15%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>48-Hour (2-Day) Execution Schedule</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge">Day 1 · Morning (Hours 1–4)</span>
+        <h3>Setup &amp; Contract Alignment</h3>
+        <ul>
+          <li>All 5 members clone repo, read the 3 HTML guides, create their feature branches, and run <code>pytest</code> on starter contracts.</li>
+          <li>Inspect your assigned inputs in <code>data/</code> and read your local prompt in <code>team_prompts/</code> (kept local, never pushed).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge ok">Day 1 · Afternoon/Evening (Hours 5–10)</span>
+        <h3>Independent Module Build</h3>
+        <ul>
+          <li>M1 builds RBAC/DPDP policy &amp; CONOPS artifacts.</li>
+          <li>M2 builds Bronze/Silver/DuckDB/Vector/OLTP + Quality Gate &amp; PII Masker.</li>
+          <li>M3 builds Unified Feature Store + Skew/Leakage/Fairness checks.</li>
+          <li>M4 builds DAG Plan Generator + Rubric Mapper + Schedule Diff Engine.</li>
+          <li>M5 builds Orchestrator skeleton, Version Registry, FastAPI &amp; Streamlit shell.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge warn">Day 2 · Morning (Hours 11–16)</span>
+        <h3>Integration PRs &amp; End-to-End Run</h3>
+        <ul>
+          <li>Merge all 5 feature branches into <code>main</code> via PRs.</li>
+          <li>Run full orchestrator across Cases 1–4 + Cohort + Disruption Events.</li>
+          <li>Capture before/after outputs, logs, and screenshots for the PDF report.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge danger">Day 2 · Afternoon (Hours 17–22)</span>
+        <h3>PDF Report &amp; &le; 5-Min Video Demo</h3>
+        <ul>
+          <li>Compile Architecture &amp; Pipeline Report (PDF, under 8 MB bundle limit).</li>
+          <li>Dry-run and record the 4 min 45 sec team walkthrough video.</li>
+          <li>Final check: clean zip/Drive bundle, verify all evaluation criteria.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>&le; 5-Minute Demo Video Storyboard (4 min 45 sec Target)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Speaker</th>
+          <th>What to Show on Screen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0:00 – 0:55</strong></td>
+          <td>Member 1</td>
+          <td>Architecture overview + 3 journeys (Onboarding, Promotion, Work-Stack PoC) + RBAC persona switcher proving Employee cannot see raw 360 notes and AI never auto-approves promotions.</td>
+        </tr>
+        <tr>
+          <td><strong>0:55 – 1:55</strong></td>
+          <td>Member 2</td>
+          <td>Run Ingestion &amp; Quality Gate: Cases 1–3 PASS into Bronze/Silver Parquet/DuckDB/Vector/OLTP with Week-1 unsaid notes reconciled; Case 4 is QUARANTINED with Aadhaar/PAN/phone masked &amp; exact failure codes.</td>
+        </tr>
+        <tr>
+          <td><strong>1:55 – 2:45</strong></td>
+          <td>Member 3</td>
+          <td>Inspect Feature Store &amp; Registry: show offline Parquet vs online OLTP parity check (0.000000 skew), point-in-time leakage rejection of <code>future_*</code> fields, and shift/leave fairness parity.</td>
+        </tr>
+        <tr>
+          <td><strong>2:45 – 3:50</strong></td>
+          <td>Member 4</td>
+          <td>Show prerequisite-ordered Plans &amp; SME Evaluation Rubrics for Cases 1–3, then click <strong>Trigger Release Crunch (6.0 &rarr; 1.5 hrs/wk)</strong> live to display the instant <code>v1 &rarr; v2</code> Timeline Diff with prerequisites intact.</td>
+        </tr>
+        <tr>
+          <td><strong>3:50 – 4:45</strong></td>
+          <td>Member 5</td>
+          <td>Show end-to-end Orchestrator stage logs, SHA-256 dataset/plan version lineage + rollback capability, Drift Monitor alert (JD/slippage), and closing NFR/Rubric summary.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Git Rules Reminder:</strong> Commit frequently on your branch inside <code>members/memberX_*/</code>. Never force-push <code>main</code>, and never remove <code>team_prompts/</code> or <code>*.pptx</code> from <code>.gitignore</code>.
+    </div>
+
+    <footer>
+      AIML ZG509 · End of Onboarding Guides · <a href="index.html" style="color:var(--accent);">Return to Hub</a>
+    </footer>
+  </main>
+</body>
+</html>

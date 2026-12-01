@@ -1,0 +1,224 @@
+{
+  "learning_modules": [
+    {
+      "module_id": "MOD-GOV-DPDP",
+      "title": "Enterprise Data Governance & India DPDP Act Controls",
+      "track_tags": ["new_hire_onboarding", "internal_promotion", "workstack_poc_shift"],
+      "skills_covered": ["dpdp_data_governance"],
+      "prerequisites": [],
+      "duration_hours": 3.0,
+      "difficulty": "Foundational",
+      "rubric": {
+        "rubric_id": "RUB-GOV-DPDP",
+        "module_id": "MOD-GOV-DPDP",
+        "hands_on_deliverable": "Implement PII masking + RBAC field-filtering policy for sample HR/L&D payload",
+        "pass_threshold_score": 4.0,
+        "max_score": 5.0,
+        "reviewer_role": "ld_partner",
+        "criteria_breakdown": [
+          "Masks Aadhaar/PAN/phone/email with zero plain-text leakage (2.0 pts)",
+          "Enforces role-based visibility for Employee vs Manager vs SME (1.5 pts)",
+          "Documents DPDP consent & retention rationale (1.5 pts)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-ONB-01",
+      "title": "Internal Airflow Legacy DAG Conventions & Cost-Tagging Hygiene",
+      "track_tags": ["new_hire_onboarding"],
+      "skills_covered": ["apache_airflow", "week1_unsaid_ops"],
+      "prerequisites": ["MOD-GOV-DPDP"],
+      "duration_hours": 4.0,
+      "difficulty": "Intermediate",
+      "rubric": {
+        "rubric_id": "RUB-ONB-01",
+        "module_id": "MOD-ONB-01",
+        "hands_on_deliverable": "Refactor a legacy DAG to follow naming prefix, SLA alert, and FinOps cost-tag rules",
+        "pass_threshold_score": 4.0,
+        "max_score": 5.0,
+        "reviewer_role": "reporting_manager",
+        "criteria_breakdown": [
+          "Follows org DAG naming and Monday CAB checklist (2.0 pts)",
+          "Adds retry/backfill guard & FinOps cluster cost tags (1.5 pts)",
+          "Zero regression in dry-run schedule test (1.5 pts)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-ONB-02",
+      "title": "Unified Feature Store Architecture & Skew/Leakage Prevention",
+      "track_tags": ["new_hire_onboarding", "internal_promotion"],
+      "skills_covered": ["feature_store"],
+      "prerequisites": ["MOD-ONB-01"],
+      "duration_hours": 5.0,
+      "difficulty": "Intermediate",
+      "rubric": {
+        "rubric_id": "RUB-ONB-02",
+        "module_id": "MOD-ONB-02",
+        "hands_on_deliverable": "Register 3 time-bounded features with point-in-time join and offline/online parity test",
+        "pass_threshold_score": 4.0,
+        "max_score": 5.0,
+        "reviewer_role": "sme_assessor",
+        "criteria_breakdown": [
+          "Offline Parquet and Online OLTP values match to 1e-6 (2.0 pts)",
+          "Explicit as_of_timestamp prevents future outcome leakage (2.0 pts)",
+          "Metadata registered with owner and freshness SLA (1.0 pt)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-ONB-03",
+      "title": "Kubernetes Observability, Prometheus Metrics & Canary Rollouts",
+      "track_tags": ["new_hire_onboarding"],
+      "skills_covered": ["kubernetes_observability"],
+      "prerequisites": ["MOD-ONB-02"],
+      "duration_hours": 4.5,
+      "difficulty": "Intermediate",
+      "rubric": {
+        "rubric_id": "RUB-ONB-03",
+        "module_id": "MOD-ONB-03",
+        "hands_on_deliverable": "Instrument FastAPI service with /metrics endpoint, canary health check, and drift alert",
+        "pass_threshold_score": 4.0,
+        "max_score": 5.0,
+        "reviewer_role": "sme_assessor",
+        "criteria_breakdown": [
+          "Exposes latency, error rate, and quarantine counters (2.0 pts)",
+          "Canary validation catches injected malformed payload (1.5 pts)",
+          "Runbook documented for on-call handoff (1.5 pts)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-PRM-01",
+      "title": "AI System Trade-Off Analysis & Multi-Region DR FinOps",
+      "track_tags": ["internal_promotion"],
+      "skills_covered": ["system_architecture_tradeoffs", "multi_region_dr_finops"],
+      "prerequisites": ["MOD-GOV-DPDP"],
+      "duration_hours": 5.0,
+      "difficulty": "Advanced",
+      "rubric": {
+        "rubric_id": "RUB-PRM-01",
+        "module_id": "MOD-PRM-01",
+        "hands_on_deliverable": "Author an Architecture Decision Record (ADR) comparing Active-Active vs Warm-Standby AI serving",
+        "pass_threshold_score": 4.2,
+        "max_score": 5.0,
+        "reviewer_role": "sme_assessor",
+        "criteria_breakdown": [
+          "Quantifies RTO/RPO, p99 latency, and monthly cloud cost (2.0 pts)",
+          "Identifies failure modes and rollback triggers (1.5 pts)",
+          "Clear build-vs-buy justification aligned with enterprise SLA (1.5 pts)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-PRM-02",
+      "title": "Enterprise LLM & RAG Governance, Guardrails & Auditability",
+      "track_tags": ["internal_promotion", "workstack_poc_shift"],
+      "skills_covered": ["llm_rag_governance"],
+      "prerequisites": ["MOD-GOV-DPDP"],
+      "duration_hours": 4.5,
+      "difficulty": "Advanced",
+      "rubric": {
+        "rubric_id": "RUB-PRM-02",
+        "module_id": "MOD-PRM-02",
+        "hands_on_deliverable": "Design prompt-injection, citation provenance, and HITL guardrail suite for an HR RAG assistant",
+        "pass_threshold_score": 4.2,
+        "max_score": 5.0,
+        "reviewer_role": "sme_assessor",
+        "criteria_breakdown": [
+          "Enforces RBAC pre-filtering before vector retrieval (2.0 pts)",
+          "Prevents unapproved automated HR decisions (1.5 pts)",
+          "Produces verifiable source citation logs (1.5 pts)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-PRM-03",
+      "title": "Executive Architecture Storytelling & Architecture Review Board Defense",
+      "track_tags": ["internal_promotion"],
+      "skills_covered": ["executive_stakeholder_comms"],
+      "prerequisites": ["MOD-PRM-01", "MOD-PRM-02"],
+      "duration_hours": 3.5,
+      "difficulty": "Advanced",
+      "rubric": {
+        "rubric_id": "RUB-PRM-03",
+        "module_id": "MOD-PRM-03",
+        "hands_on_deliverable": "Deliver 15-minute mock ARB presentation defending L&D platform architecture to VP panel",
+        "pass_threshold_score": 4.2,
+        "max_score": 5.0,
+        "reviewer_role": "reporting_manager",
+        "criteria_breakdown": [
+          "Translates technical NFRs into business risk and ROI (2.0 pts)",
+          "Handles adversarial Q&A on cost/drift/compliance cleanly (2.0 pts)",
+          "Concise executive summary deck (1.0 pt)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-POC-01",
+      "title": "Python & FastAPI Rapid Microservice Ramp-Up for Java Engineers",
+      "track_tags": ["workstack_poc_shift"],
+      "skills_covered": ["python", "fastapi"],
+      "prerequisites": [],
+      "duration_hours": 4.0,
+      "difficulty": "Intermediate",
+      "rubric": {
+        "rubric_id": "RUB-POC-01",
+        "module_id": "MOD-POC-01",
+        "hands_on_deliverable": "Build typed FastAPI microservice with Pydantic v2 validation and OpenAPI spec",
+        "pass_threshold_score": 4.0,
+        "max_score": 5.0,
+        "reviewer_role": "sme_assessor",
+        "criteria_breakdown": [
+          "Async FastAPI routes with strict Pydantic v2 models (2.0 pts)",
+          "Structured error codes and unit tests passing (1.5 pts)",
+          "Dockerfile builds and runs cleanly (1.5 pts)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-POC-02",
+      "title": "Vector Databases, Chunking & Metadata-Filtered Retrieval",
+      "track_tags": ["workstack_poc_shift"],
+      "skills_covered": ["vector_databases"],
+      "prerequisites": ["MOD-POC-01"],
+      "duration_hours": 4.5,
+      "difficulty": "Intermediate",
+      "rubric": {
+        "rubric_id": "RUB-POC-02",
+        "module_id": "MOD-POC-02",
+        "hands_on_deliverable": "Ingest 50 enterprise KT docs into vector store with RBAC metadata filters and top-k recall test",
+        "pass_threshold_score": 4.0,
+        "max_score": 5.0,
+        "reviewer_role": "sme_assessor",
+        "criteria_breakdown": [
+          "Semantic chunking preserves section provenance (2.0 pts)",
+          "Metadata filter blocks unauthorized role chunks (1.5 pts)",
+          "Recall@5 >= 0.85 on golden query set (1.5 pts)"
+        ]
+      }
+    },
+    {
+      "module_id": "MOD-POC-03",
+      "title": "RAG Evaluation Harness, Container Packaging & PoC Demo Readiness",
+      "track_tags": ["workstack_poc_shift"],
+      "skills_covered": ["rag_evaluation", "docker_deployment"],
+      "prerequisites": ["MOD-POC-02", "MOD-PRM-02"],
+      "duration_hours": 4.0,
+      "difficulty": "Advanced",
+      "rubric": {
+        "rubric_id": "RUB-POC-03",
+        "module_id": "MOD-POC-03",
+        "hands_on_deliverable": "Live PoC demo with groundedness/faithfulness eval report and Docker Compose deployment",
+        "pass_threshold_score": 4.0,
+        "max_score": 5.0,
+        "reviewer_role": "reporting_manager",
+        "criteria_breakdown": [
+          "Automated RAG faithfulness & latency benchmark report (2.0 pts)",
+          "End-to-end live PoC demo without hallucinations (2.0 pts)",
+          "Reproducible containerised handoff README (1.0 pt)"
+        ]
+      }
+    }
+  ]
+}

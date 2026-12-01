@@ -1,0 +1,41 @@
+{
+  "record_id": "REC-3088",
+  "employee_id": "EMP-3088",
+  "full_name": "Rohan Kulkarni",
+  "track": "workstack_poc_shift",
+  "role_title": "Backend Engineer (Java/Spring) -> Temporary PoC: GenAI RAG & Agentic PoC Lead",
+  "current_jd_id": "JD-DE-L2",
+  "current_jd_version": "v2026.1",
+  "target_jd_id": "JD-POC-GENAI",
+  "target_jd_version": "v2026.1",
+  "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+  "skills": {
+    "java_spring": 4.6,
+    "sql": 4.2,
+    "docker_deployment": 3.0,
+    "python": 2.0,
+    "fastapi": 1.2,
+    "vector_databases": 1.0,
+    "rag_evaluation": 0.8,
+    "llm_rag_governance": 1.4,
+    "dpdp_data_governance": 2.2
+  },
+  "resume_summary": "5 years building high-throughput Java Spring Boot microservices and PostgreSQL transactional APIs.",
+  "interview_positives": [
+    "Strong API design, concurrency, and Docker fundamentals"
+  ],
+  "interview_gaps": [],
+  "week1_unsaid_notes": [],
+  "appraisal_ratings": [4.1, 4.3],
+  "feedback_360_notes": [
+    "Fast learner assigned to 4-week Rapid AI Innovation Lab PoC for Enterprise L&D Knowledge Assistant"
+  ],
+  "poc_brief_text": "Build an Enterprise RAG PoC over internal KT & compliance documents using Python, FastAPI, metadata-filtered Vector DB, DPDP PII pre-filtering, and automated faithfulness/recall evaluation within 4 weeks.",
+  "poc_deadline": "2026-12-22",
+  "pii_consent_granted": true,
+  "raw_metadata": {
+    "source": "jira_poc_assignment_webhook",
+    "current_stack": ["Java 17", "Spring Boot", "PostgreSQL", "Docker"],
+    "target_stack": ["Python 3.11", "FastAPI", "Vector DB", "RAG Evaluation", "DPDP Guardrails"]
+  }
+}

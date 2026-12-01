@@ -1,0 +1,79 @@
+{
+  "job_descriptions": [
+    {
+      "jd_id": "JD-DE-L2",
+      "version": "v2026.1",
+      "status": "ACTIVE",
+      "title": "Data & AI Platform Engineer (L2)",
+      "department": "Enterprise Data & AI Platform",
+      "required_skills": {
+        "python": 4.0,
+        "sql": 4.0,
+        "apache_airflow": 3.5,
+        "feature_store": 3.5,
+        "kubernetes_observability": 3.0,
+        "dpdp_data_governance": 3.0
+      },
+      "core_responsibilities": [
+        "Build and maintain Bronze-Silver-OLAP data pipelines with automated quality gates",
+        "Register and serve skew-free features across offline training and online inference",
+        "Comply with CAB release sign-off and Snowflake/compute cost-tagging standards"
+      ]
+    },
+    {
+      "jd_id": "JD-DE-L2-LEGACY",
+      "version": "v2024.0-DEPRECATED",
+      "status": "DEPRECATED",
+      "title": "Data Engineer (Legacy L2)",
+      "department": "Enterprise Data & AI Platform",
+      "required_skills": {
+        "python": 3.0,
+        "sql": 3.5
+      },
+      "core_responsibilities": [
+        "Legacy batch ETL scripts without feature store governance"
+      ]
+    },
+    {
+      "jd_id": "JD-ARCH-L3",
+      "version": "v2026.1",
+      "status": "ACTIVE",
+      "title": "Senior AI Systems Architect (L3)",
+      "department": "Enterprise AI Architecture",
+      "required_skills": {
+        "python": 4.0,
+        "system_architecture_tradeoffs": 4.5,
+        "llm_rag_governance": 4.0,
+        "multi_region_dr_finops": 4.0,
+        "feature_store": 4.0,
+        "executive_stakeholder_comms": 4.0,
+        "dpdp_data_governance": 4.0
+      },
+      "core_responsibilities": [
+        "Lead CONOPS, ADLC design reviews, and architecture trade-off decisions",
+        "Design resilient multi-region AI serving & LLM governance guardrails",
+        "Mentor L2 engineers and present ROI/FinOps trade-offs to VP stakeholders"
+      ]
+    },
+    {
+      "jd_id": "JD-POC-GENAI",
+      "version": "v2026.1",
+      "status": "ACTIVE",
+      "title": "GenAI RAG & Agentic PoC Lead",
+      "department": "Rapid AI Innovation Lab",
+      "required_skills": {
+        "python": 4.0,
+        "fastapi": 4.0,
+        "vector_databases": 4.0,
+        "rag_evaluation": 4.0,
+        "llm_rag_governance": 3.5,
+        "docker_deployment": 3.5
+      },
+      "core_responsibilities": [
+        "Deliver production-grade RAG prototype over enterprise documents in 4 weeks",
+        "Expose low-latency FastAPI inference endpoints with retrieval evaluation metrics",
+        "Ensure zero PII leakage in vector embeddings and prompt logs"
+      ]
+    }
+  ]
+}

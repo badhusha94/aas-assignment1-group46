@@ -1,0 +1,43 @@
+{
+  "record_id": "REC-1001",
+  "employee_id": "EMP-1001",
+  "full_name": "Aarav Mehta",
+  "track": "new_hire_onboarding",
+  "role_title": "Data & AI Platform Engineer (L2)",
+  "current_jd_id": null,
+  "current_jd_version": null,
+  "target_jd_id": "JD-DE-L2",
+  "target_jd_version": "v2026.1",
+  "as_of_timestamp": "2026-11-24T09:30:00+05:30",
+  "skills": {
+    "python": 4.2,
+    "sql": 4.3,
+    "apache_airflow": 2.2,
+    "feature_store": 1.5,
+    "kubernetes_observability": 1.4,
+    "dpdp_data_governance": 1.8
+  },
+  "resume_summary": "4 years building Python and SQL batch ETL pipelines on Spark and PostgreSQL for fintech analytics.",
+  "interview_positives": [
+    "Strong SQL query optimization and partitioning fundamentals",
+    "Clean Python testing habits and modular ETL structuring"
+  ],
+  "interview_gaps": [
+    "Limited production exposure to Kubernetes observability and Prometheus metrics",
+    "No prior hands-on experience with unified offline/online Feature Stores"
+  ],
+  "week1_unsaid_notes": [
+    "Legacy Airflow DAGs require team prefix 'finops_dp_' and explicit Monday CAB release sign-off before deployment",
+    "Every Snowflake/Airflow task must attach cost_center FinOps tags or nightly reaper kills the job",
+    "Upstream CRM vendor drops late schema patches on Fridays requiring quarantine fallback checks"
+  ],
+  "appraisal_ratings": [],
+  "feedback_360_notes": [],
+  "poc_brief_text": null,
+  "poc_deadline": null,
+  "pii_consent_granted": true,
+  "raw_metadata": {
+    "source": "workday_onboarding_export",
+    "joining_date": "2026-11-17"
+  }
+}
