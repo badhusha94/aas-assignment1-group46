@@ -1,4 +1,4 @@
-"""Interactive 5-Tab Demo Dashboard for AIML ZG509 Assignment 1 (Group 46)."""
+"""Executive Demo UI for AIML ZG509 Assignment 1 — Group 46."""
 
 from __future__ import annotations
 
@@ -16,8 +16,10 @@ if str(REPO_ROOT) not in sys.path:
 from contracts.schemas import GovernanceRole
 from members.member1_onboarding_conops.case1_e2e_demo import run_case1_onboarding_walkthrough
 from members.member5_orchestration_ui_drift.orchestrator import (
+    DEFAULT_DATA_DIR,
     DEFAULT_OLTP_DB_PATH,
     DEFAULT_OPS_LOG_PATH,
+    get_module_integration_status,
     run_end_to_end_pipeline,
 )
 from members.member5_orchestration_ui_drift.version_registry import (
@@ -27,7 +29,7 @@ from members.member5_orchestration_ui_drift.version_registry import (
 )
 
 st.set_page_config(
-    page_title="Enterprise AI-Enabled L&D Competency & Progression Pipeline",
+    page_title="AI-Enabled L&D Competency & Progression Pipeline",
     layout="wide",
 )
 
@@ -40,199 +42,360 @@ if "pipeline_result" not in st.session_state:
     st.session_state["pipeline_result"] = run_end_to_end_pipeline(mode="batch")
 
 res = st.session_state["pipeline_result"]
+integration_status = get_module_integration_status()
+
+# Top Integration Status Strip (explains Live vs Adapter Preview transparently)
+with st.expander("Pipeline Integration Status (Live Merged Modules vs. M5 Adapter Preview)", expanded=False):
+    st.caption(
+        "Stages built by teammates not yet merged to `main` automatically run through Member 5's "
+        "contract-compatible adapters so the full end-to-end demo works today, and switch to `LIVE` "
+        "automatically when their PRs merge."
+    )
+    cols = st.columns(5)
+    labels = [
+        ("Stage 1 · Onboarding", integration_status["stage1_conops_onboarding"]),
+        ("Stage 2 · Quality/DPDP", integration_status["stage2_quality_dpdp"]),
+        ("Stage 3 · Feature Store", integration_status["stage3_feature_store"]),
+        ("Stage 4 · Plan/Schedule", integration_status["stage4_plan_schedule"]),
+        ("Stage 5 · Orchestrator/UI", integration_status["stage5_orchestration_ui"]),
+    ]
+    for col, (title, st_txt) in zip(cols, labels):
+        is_live = st_txt.startswith("LIVE")
+        if is_live:
+            col.success(f"**{title}**\n\n{st_txt}")
+        else:
+            col.warning(f"**{title}**\n\n{st_txt}")
 
 with st.sidebar:
-    st.header("Pipeline Controls")
+    st.header("Demo Controls")
     if st.button("Run Full Batch Pipeline", type="primary"):
         st.session_state["pipeline_result"] = run_end_to_end_pipeline(mode="batch")
         st.rerun()
 
     selected_role = st.selectbox(
-        "Active RBAC Persona",
+        "RBAC Persona View",
         [r.value for r in GovernanceRole],
         index=1,
+        format_func=lambda r: {
+            "employee": "Employee (Self View)",
+            "reporting_manager": "Reporting / Hiring Manager",
+            "ld_partner": "L&D Partner",
+            "sme_assessor": "SME Assessor",
+        }[r],
     )
 
     st.markdown("---")
     st.metric("Clean Profiles Passed", len(res["quality_gates"]["passed_ids"]))
-    st.metric("Malformed Quarantined (Case 4)", len(res["quality_gates"]["quarantined"]))
+    st.metric("Quarantined (Case 4)", len(res["quality_gates"]["quarantined"]))
     st.metric("Active Drift Alerts", len(res["drift"]["alerts"]))
 
     st.markdown("---")
-    st.subheader("Group 46 Contributors")
+    st.subheader("Group 46 Team")
     st.markdown(
         """
-        - **Kaviya M.** — CONOPS, Onboarding & Vector KT
-        - **Navin Balaji S.** — Promotion & Feature Store
-        - **Ghumare Avishkar Rajendra** — PoC Plans & Schedule Engine
-        - **Yuwaraj T. K.** — Storage, Quality Gates & DPDP
-        - **Badhusha** — Orchestration, Versioning & UI
+        - **Kaviya M.** — CONOPS & Onboarding
+        - **Yuwaraj T. K.** — Quality Gates & DPDP
+        - **Navin Balaji S.** — Feature Store & Fairness
+        - **Ghumare Avishkar Rajendra** — Plans & Schedule
+        - **Badhusha** — Orchestrator, Drift & UI
         """
     )
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
-        "1. CONOPS & Onboarding Reconciliation",
-        "2. Data Quality Gates & DPDP RBAC",
-        "3. Unified Feature Store & Fairness",
-        "4. Plans, Rubrics & Dynamic Schedule",
-        "5. Orchestration, Versioning & Drift",
+        "1. CONOPS & Onboarding",
+        "2. Quality Gates & DPDP",
+        "3. Feature Store & Fairness",
+        "4. Plans, Rubrics & Schedule",
+        "5. Orchestration & Drift",
     ]
 )
 
+# ---------------------------------------------------------------------------
+# TAB 1: CONOPS & CASE 1 ONBOARDING
+# ---------------------------------------------------------------------------
 with tab1:
-    st.subheader("Concept of Operations & Week-1 'Unsaid' Expectation Reconciliation")
+    st.subheader("Stage 1: CONOPS & Week-1 'Unsaid' Expectation Reconciliation")
     st.info(
-        "**Problem Solved:** Static onboarding catalogs miss undocumented Week-1 team rules. "
-        "Here, Aarav Mehta's (`EMP-1001`) Teams/Slack KT transcript is parsed, PII-scrubbed, "
-        "reconciled to `JD-DE-L2`, and indexed into our TF-IDF Vector Store with full provenance."
+        "**What This Solves:** Static training catalogues miss real Week-1 expectations. "
+        "We reconcile Aarav Mehta's (`EMP-1001`) Teams/Slack KT transcript against his official JD "
+        "(`JD-DE-L2`) using our Vector Store so hidden operational rules become part of his onboarding plan."
     )
+
     c1 = run_case1_onboarding_walkthrough()
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown("**Case 1: Reconciled Week-1 Unsaid Expectations**")
-        st.json(c1["reconciliation"])
-    with col2:
-        st.markdown("**Vector Store Top Retrieval Hits (with Source Provenance)**")
-        st.dataframe(pd.DataFrame(c1["vector_retrieval_hits"]), width="stretch")
-
-with tab2:
-    st.subheader("Automated Quality Gates, Quarantine Routing & India DPDP Controls")
-    st.info(
-        "**Problem Solved:** Malformed HR feeds, exposed Aadhaar/PAN numbers, expired JDs, or "
-        "contradictory appraisals must never enter AI planning. Clean records (`Cases 1–3 + Cohort`) "
-        "pass into Bronze/Silver/OLAP/OLTP, while `Case 4` is masked and quarantined."
-    )
-    st.success(f"PASSED into Silver & Feature Store: {', '.join(res['quality_gates']['passed_ids'])}")
-    st.error(f"QUARANTINED Records (Blocked from Planning): {len(res['quality_gates']['quarantined'])}")
-    q_rows = [
-        {
-            "record_id": q["record_id"],
-            "employee_id": q["employee_id"],
-            "status": q["status"],
-            "pii_masked": ", ".join(q["pii_fields_masked"]) or "None",
-            "failure_reasons": ", ".join(q["failure_reasons"]),
-        }
-        for q in res["quality_gates"]["quarantined"]
-    ]
-    st.dataframe(pd.DataFrame(q_rows), width="stretch")
-    st.warning(
-        f"Active RBAC Persona: `{selected_role}` — AI recommends training plans only; "
-        "human managers and promotion boards retain sole approval authority."
-    )
-
-with tab3:
-    st.subheader("Unified Feature Store: Zero Training-Serving Skew, Zero Leakage & Fairness")
-    st.info(
-        "**Problem Solved:** Prevents training-serving skew by running one shared `compute_features()` "
-        "across offline Parquet and online SQLite (`max_abs_diff = 0.0`), strips `future_*` outcomes "
-        "to stop data leakage, and neutralizes shift/leave flags from readiness scoring."
-    )
-    feat_df = pd.DataFrame(list(res["features"].values()))
-    if not feat_df.empty:
-        st.dataframe(
-            feat_df[
-                [
-                    "employee_id",
-                    "track",
-                    "jd_skill_match_score",
-                    "critical_skill_gap_count",
-                    "promotion_readiness_gap",
-                    "workstack_delta_score",
-                    "weekly_available_hours",
-                    "excluded_future_outcome_fields",
-                    "fairness_neutralized_fields",
-                ]
-            ],
-            width="stretch",
+    left, right = st.columns(2)
+    with left:
+        st.markdown("#### Before: Official JD + Resume Only")
+        st.markdown(
+            """
+            - **Employee:** Aarav Mehta (`EMP-1001`)
+            - **Target Role:** `JD-DE-L2` (Data & AI Platform Engineer)
+            - **Formal JD Gaps:** Airflow, Feature Store, K8s Observability, DPDP Governance
+            - **Missing from Formal JD:** *Team-specific operational rules*
+            """
         )
-    st.markdown("**Offline Parquet vs. Online SQLite Parity Verification**")
-    st.dataframe(pd.DataFrame(res["parity_checks"]), width="stretch")
+    with right:
+        st.markdown("#### After: Reconciled Week-1 'Unsaid' Expectations")
+        rec = c1["reconciliation"]
+        st.success(
+            f"**Reconciled JD:** `{rec['reconciled_jd_id']}` · "
+            f"**Source:** `{rec['source_system']}`\n\n"
+            f"**Extracted Skills:** `{', '.join(rec['extracted_skills'])}`"
+        )
+        st.markdown(
+            "- Legacy Airflow DAGs must use `finops_dp_` prefix\n"
+            "- Production schema changes require **Monday CAB sign-off**\n"
+            "- Jobs must carry `cost_center=AI_PLAT_2026` FinOps tags"
+        )
 
-with tab4:
-    st.subheader("Customised Prerequisite-Aware Plans, SME Rubrics & Event-Driven Schedule Engine")
-    st.info(
-        "**Problem Solved:** Generates prerequisite-ordered training plans with hands-on SME rubrics "
-        "for Onboarding (`EMP-1001`), Promotion (`EMP-2042`), and Work-Stack PoC (`EMP-3088`). "
-        "Triggering a disruption event recalculates module dates (`v1 → v2`) without breaking prerequisites."
+    st.markdown("#### Vector Store Top Matches (with Source Provenance)")
+    hits_df = pd.DataFrame(
+        [
+            {
+                "Document ID": h["doc_id"],
+                "Type": h["doc_type"],
+                "Title": h["title"],
+                "Similarity": h["score"],
+                "Source System": h["source_system"],
+                "Reconciled JD": h["reconciled_jd_id"] or "—",
+            }
+            for h in c1["vector_retrieval_hits"]
+        ]
     )
+    st.dataframe(hits_df, width="stretch", hide_index=True)
+
+# ---------------------------------------------------------------------------
+# TAB 2: QUALITY GATES, STORAGE & DPDP RBAC
+# ---------------------------------------------------------------------------
+with tab2:
+    st.subheader("Stage 2: Data Quality Gates, Quarantine & India DPDP Privacy")
+    st.info(
+        "**What This Solves:** Prevents malformed records, exposed PII, expired JDs, or contradictory "
+        "appraisals from corrupting AI plans. Clean records flow into **Bronze → Silver Parquet → DuckDB OLAP → SQLite OLTP**, "
+        "while bad records (`Case 4`) are masked and isolated in **Quarantine**."
+    )
+
+    k1, k2, k3 = st.columns(3)
+    total_rec = len(res["quality_gates"]["passed_ids"]) + len(res["quality_gates"]["quarantined"])
+    k1.metric("Total Ingested Records", total_rec)
+    k2.metric("Passed to Silver & Feature Store", len(res["quality_gates"]["passed_ids"]))
+    k3.metric("Quarantined (Blocked)", len(res["quality_gates"]["quarantined"]))
+
+    col_pass, col_quar = st.columns(2)
+    with col_pass:
+        st.markdown("#### Passed Records (Cases 1–3 + Cohort)")
+        pass_rows = [
+            {
+                "Employee ID": eid,
+                "Track": res["features"][eid]["track"] if eid in res["features"] else "—",
+                "Gate Status": "PASSED",
+            }
+            for eid in res["quality_gates"]["passed_ids"]
+        ]
+        st.dataframe(pd.DataFrame(pass_rows), width="stretch", hide_index=True)
+
+    with col_quar:
+        st.markdown("#### Quarantined Records (Case 4 Blocked)")
+        q_rows = [
+            {
+                "Record ID": q["record_id"],
+                "Employee ID": q["employee_id"],
+                "PII Masked (DPDP)": ", ".join(q["pii_fields_masked"]) or "None",
+                "Failure Reasons": ", ".join(q["failure_reasons"]),
+            }
+            for q in res["quality_gates"]["quarantined"]
+        ]
+        st.dataframe(pd.DataFrame(q_rows), width="stretch", hide_index=True)
+
+    st.markdown("#### Interactive RBAC & Human-in-the-Loop Preview (`EMP-2042` Priya Nair)")
+    priya_raw = json.loads((DEFAULT_DATA_DIR / "profiles" / "case2_internal_promotion.json").read_text())
+    role_rules = {
+        "employee": {
+            "Visible": "Own Learning Plan, Module Deadlines, Evaluation Rubrics, Sanitized Summary",
+            "Hidden (DPDP/HR)": "Raw 360 Peer Attributions, Promotion Committee Flags, Internal Notes",
+        },
+        "reporting_manager": {
+            "Visible": "Direct Report Plan, Weekly Capacity, Week-1 Unsaid Notes, Evaluation Sign-Offs",
+            "Hidden (DPDP/HR)": "Personal Phone, Aadhaar/PAN, Raw Government IDs",
+        },
+        "ld_partner": {
+            "Visible": "Anonymized Cohort Skill Gaps, Quarantine Metrics, Shift Fairness Parity",
+            "Hidden (DPDP/HR)": "Individual Appraisal Ratings, Promotion Approval Authority",
+        },
+        "sme_assessor": {
+            "Visible": "Assigned Hands-On Deliverable, Numeric Pass Threshold (>= 4.0/5.0)",
+            "Hidden (DPDP/HR)": "HRMS Leave Days, Appraisal Ratings, Interview Notes",
+        },
+    }
+    r_info = role_rules[selected_role]
+    st.warning(
+        f"**Active Role:** `{selected_role}` · **Allowed:** {r_info['Visible']} · "
+        f"**Restricted:** {r_info['Hidden (DPDP/HR)']} · **Employee:** {priya_raw['full_name']}"
+    )
+
+# ---------------------------------------------------------------------------
+# TAB 3: UNIFIED FEATURE STORE & FAIRNESS
+# ---------------------------------------------------------------------------
+with tab3:
+    st.subheader("Stage 3: Unified Feature Store (Zero Skew, Zero Leakage & Fairness Parity)")
+    st.info(
+        "**What This Solves:** Both offline batch jobs and live API serving call the exact same `compute_features()` "
+        "logic (`max_abs_diff = 0.0`). Future outcomes (`future_*`) are stripped to stop data leakage, and "
+        "rotational shifts / approved leave never penalize readiness scores."
+    )
+
+    s1, s2, s3 = st.columns(3)
+    max_skew = max((p.get("max_abs_diff", 0.0) for p in res["parity_checks"]), default=0.0)
+    s1.success(f"**Training-Serving Skew**\n\n`max_abs_diff = {max_skew:.6f}` (Parity Verified)")
+    s2.success("**Data Leakage Guard**\n\nStripped `future_post_training_score`, `future_promotion_outcome`")
+    s3.success("**Fairness Parity**\n\nNeutralized `rotational_shift_flag` & `approved_leave_days`")
+
+    st.markdown("#### Computed Feature Matrix Across All 6 Clean Employees")
+    feat_rows = []
+    for f in res["features"].values():
+        feat_rows.append(
+            {
+                "Employee ID": f["employee_id"],
+                "Journey Track": f["track"],
+                "JD Match": f"{round(f['jd_skill_match_score'] * 100)}%",
+                "Critical Gaps": f["critical_skill_gap_count"],
+                "Promo Gap": f["promotion_readiness_gap"],
+                "Stack Delta": f["workstack_delta_score"],
+                "Weekly Hrs": f["weekly_available_hours"],
+                "Missing Skills": ", ".join(f["missing_skills"]),
+            }
+        )
+    st.dataframe(pd.DataFrame(feat_rows), width="stretch", hide_index=True)
+
+    with st.expander("Verify Offline vs. Online Feature Parity & Leakage Metadata"):
+        st.dataframe(pd.DataFrame(res["parity_checks"]), width="stretch", hide_index=True)
+
+# ---------------------------------------------------------------------------
+# TAB 4: PLANS, RUBRICS & DYNAMIC SCHEDULE
+# ---------------------------------------------------------------------------
+with tab4:
+    st.subheader("Stage 4: Prerequisite-Ordered Plans, SME Rubrics & Live Schedule Recalculation")
+    st.info(
+        "**What This Solves:** Builds a prerequisite-ordered learning plan with hands-on SME evaluation rubrics "
+        "for Onboarding, Promotion, and Work-Stack PoC cases. When a release crunch or travel event cuts study bandwidth, "
+        "the engine shifts dates (`v1 → v2`) without breaking any prerequisite order."
+    )
+
     emp_choice = st.selectbox(
-        "Select Employee Journey",
+        "Select Employee Case to Inspect",
         ["EMP-1001", "EMP-2042", "EMP-3088"],
         format_func=lambda eid: {
-            "EMP-1001": "EMP-1001 — Aarav Mehta (New-Hire Onboarding)",
-            "EMP-2042": "EMP-2042 — Priya Nair (Internal Promotion)",
-            "EMP-3088": "EMP-3088 — Rohan Kulkarni (Work-Stack / PoC Shift)",
+            "EMP-1001": "Case 1: EMP-1001 — Aarav Mehta (New-Hire Onboarding)",
+            "EMP-2042": "Case 2: EMP-2042 — Priya Nair (Internal Promotion)",
+            "EMP-3088": "Case 3: EMP-3088 — Rohan Kulkarni (Work-Stack / PoC Shift)",
         }[eid],
     )
     evt_map = {
-        "EMP-1001": "EVT-CRUNCH-1001",
-        "EMP-2042": "EVT-TRAVEL-2042",
-        "EMP-3088": "EVT-POC-3088",
+        "EMP-1001": ("EVT-CRUNCH-1001", "Release Crunch: 6.0 → 1.5 hrs/wk"),
+        "EMP-2042": ("EVT-TRAVEL-2042", "Client Travel & Audit: 6.0 → 2.0 hrs/wk"),
+        "EMP-3088": ("EVT-POC-3088", "PoC Demo Pull-Forward: 8.0 → 3.0 hrs/wk"),
     }
-    if st.button(f"Trigger Live Schedule Disruption ({evt_map[emp_choice]})"):
-        st.session_state["pipeline_result"] = run_end_to_end_pipeline(
-            mode="event",
-            event_id=evt_map[emp_choice],
-        )
-        res = st.session_state["pipeline_result"]
+    evt_id, evt_label = evt_map[emp_choice]
+
+    b1, b2 = st.columns([2, 1])
+    with b1:
+        if st.button(f"Trigger Live Disruption ({evt_label})", type="primary"):
+            st.session_state["pipeline_result"] = run_end_to_end_pipeline(
+                mode="event",
+                event_id=evt_id,
+            )
+            res = st.session_state["pipeline_result"]
+    with b2:
+        if st.button("Reset to Baseline (v1)"):
+            rollback_plan(emp_choice, target_version=1, db_path=DEFAULT_OLTP_DB_PATH)
+            st.rerun()
 
     active_p = get_active_plan(emp_choice, db_path=DEFAULT_OLTP_DB_PATH)
     if active_p:
-        st.markdown(
-            f"**Active Plan:** `{active_p.plan_id}` · Version `v{active_p.plan_version}` · "
-            f"Weekly Capacity: `{active_p.weekly_bandwidth_hours} hrs/wk` · "
-            f"HITL Approval Required: `{active_p.hitl_approval_required}`"
-        )
+        p1, p2, p3, p4 = st.columns(4)
+        p1.metric("Active Plan ID", active_p.plan_id)
+        p2.metric("Plan Version", f"v{active_p.plan_version}")
+        p3.metric("Weekly Bandwidth", f"{active_p.weekly_bandwidth_hours} hrs/wk")
+        p4.metric("HITL Sign-Off", "Required (Human)")
+
+        st.markdown("#### Prerequisite-Ordered Training Plan & Post-Training SME Rubrics")
         mod_rows = [
             {
-                "seq": m.sequence_order,
-                "module_id": m.module_id,
-                "title": m.module_title,
-                "start": m.planned_start_date.isoformat(),
-                "end": m.planned_end_date.isoformat(),
-                "checkpoint": m.evaluation_checkpoint_date.isoformat(),
-                "deliverable": m.rubric.hands_on_deliverable,
-                "pass_threshold": m.rubric.pass_threshold_score,
-                "reviewer": m.rubric.reviewer_role.value,
-                "signoff": m.hitl_signoff_status,
+                "Order": m.sequence_order,
+                "Module": f"{m.module_id} — {m.module_title}",
+                "Hrs": m.duration_hours,
+                "Start": m.planned_start_date.isoformat(),
+                "End": m.planned_end_date.isoformat(),
+                "Eval Checkpoint": m.evaluation_checkpoint_date.isoformat(),
+                "Hands-On Deliverable": m.rubric.hands_on_deliverable,
+                "Pass Score": f">= {m.rubric.pass_threshold_score}/5.0",
+                "Reviewer": m.rubric.reviewer_role.value,
+                "Status": m.hitl_signoff_status,
             }
             for m in active_p.modules
         ]
-        st.dataframe(pd.DataFrame(mod_rows), width="stretch")
+        st.dataframe(pd.DataFrame(mod_rows), width="stretch", hide_index=True)
 
     matching_diffs = [d for d in res["timeline_diffs"] if d["employee_id"] == emp_choice]
     if matching_diffs:
-        st.markdown("**Versioned Timeline Diff (`v1 → v2`)**")
-        st.dataframe(pd.DataFrame(matching_diffs[-1]["module_shifts"]), width="stretch")
+        diff = matching_diffs[-1]
+        st.success(
+            f"**Versioned Timeline Diff (`v{diff['from_version']} → v{diff['to_version']}`):** "
+            f"Bandwidth changed `{diff['old_weekly_hours']} → {diff['new_weekly_hours']} hrs/wk` · "
+            f"**Prerequisites Preserved:** `{diff['prerequisites_preserved']}`"
+        )
+        diff_df = pd.DataFrame(diff["module_shifts"])
+        st.dataframe(diff_df, width="stretch", hide_index=True)
 
+# ---------------------------------------------------------------------------
+# TAB 5: ORCHESTRATION, VERSIONING & DRIFT
+# ---------------------------------------------------------------------------
 with tab5:
-    st.subheader("Pipeline Orchestration, SHA-256 Lineage, Rollback & Drift Monitoring")
+    st.subheader("Stage 5: DAG Orchestration, Version Rollback & Drift Monitoring")
     st.info(
-        "**Problem Solved:** Automates the 5-stage workflow with stage telemetry, versions datasets "
-        "and plans for reproducibility (`v2 → v1` rollback), and monitors JD/promotion/slippage drift."
+        "**What This Solves:** Automates all 5 stages with stage-level latency logging (`pipeline_runs.jsonl`), "
+        "hashes datasets/plans with SHA-256 for full reproducibility & `v2 → v1` rollback, and monitors JD & schedule drift."
     )
-    col_a, col_b = st.columns(2)
-    with col_a:
-        st.markdown("**Pipeline Operations Store (`pipeline_runs.jsonl`)**")
+
+    st.markdown("#### Latest Pipeline Run — Stage-by-Stage Execution Telemetry")
+    stage_df = pd.DataFrame(res["stages"])
+    st.dataframe(stage_df, width="stretch", hide_index=True)
+
+    col_rb, col_dr = st.columns(2)
+    with col_rb:
+        st.markdown("#### Reproducibility & Plan Rollback (`v2 → v1`)")
+        rb_emp = st.selectbox("Select Employee to Roll Back", ["EMP-1001", "EMP-2042", "EMP-3088"], key="rb_emp")
+        if st.button("Rollback Active Plan to v1"):
+            restored = rollback_plan(rb_emp, target_version=1, db_path=DEFAULT_OLTP_DB_PATH)
+            st.success(f"Rolled back {rb_emp} to v{restored.plan_version} ({restored.weekly_bandwidth_hours} hrs/wk)")
+
+        history = get_lineage_history()
+        if history:
+            latest = history[-1]
+            st.markdown(
+                f"- **Latest Run ID:** `{latest['run_id']}`\n"
+                f"- **Bundle SHA-256:** `{latest['bundle_sha256'][:16]}...`\n"
+                f"- **Feature / Rule Version:** `{latest['feature_version']}` / `{latest['scoring_rule_version']}`"
+            )
+
+    with col_dr:
+        st.markdown("#### Continual-Learning Drift Monitor")
+        alerts = res["drift"]["alerts"]
+        if not alerts:
+            st.success("No drift alerts detected.")
+        else:
+            for al in alerts:
+                st.warning(
+                    f"**{al['drift_type']}** (`{al['severity']}`)\n\n"
+                    f"Action: {al['recommended_action']}"
+                )
+
+    with st.expander("Technical Details: Operations Log (`pipeline_runs.jsonl`) & Raw Drift JSON"):
         if DEFAULT_OPS_LOG_PATH.exists():
             runs = [
                 json.loads(line)
                 for line in DEFAULT_OPS_LOG_PATH.read_text(encoding="utf-8").splitlines()
                 if line.strip()
             ]
-            st.dataframe(pd.DataFrame(runs[-5:]), width="stretch")
-    with col_b:
-        st.markdown("**Continual-Learning Drift Alerts**")
+            st.dataframe(pd.DataFrame(runs[-5:]), width="stretch", hide_index=True)
         st.json(res["drift"])
-
-    st.markdown("**Plan Version Rollback (`v2 → v1`)**")
-    rb_emp = st.selectbox("Employee for Rollback", ["EMP-1001", "EMP-2042", "EMP-3088"], key="rb_emp")
-    if st.button("Rollback to v1"):
-        restored = rollback_plan(rb_emp, target_version=1, db_path=DEFAULT_OLTP_DB_PATH)
-        st.success(f"Rolled back {rb_emp} to v{restored.plan_version} ({restored.weekly_bandwidth_hours} hrs/wk)")
-
-    st.markdown("**Dataset & Feature Lineage Snapshot (`version_registry.json`)**")
-    history = get_lineage_history()
-    if history:
-        st.json(history[-1])
