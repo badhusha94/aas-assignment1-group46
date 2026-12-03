@@ -1,6 +1,6 @@
 # OpenSpec · Member 3: Case 3 (Work-Stack/PoC Shift) + Prerequisite DAG Plan, Rubric & Schedule Engine
 
-**Owner:** Member 3 | **Git Branch:** `feat/member3-poc-plan-schedule` | **Demo Slot:** `2:50 – 3:50`  
+**Owner:** Member 3 — Ghumare Avishkar Rajendra | **Git Branch:** `feat/member3-poc-plan-schedule` | **Demo Slot:** `2:50 – 3:50`  
 **Rubric Ownership:** Customised Plan, Evaluation Criteria & Dynamic Schedule Engine (**20%**)
 
 ---

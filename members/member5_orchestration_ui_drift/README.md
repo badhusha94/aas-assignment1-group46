@@ -1,6 +1,6 @@
 # OpenSpec · Member 5: Production Cohort + Orchestrator, Versioning, Drift Monitor & Demo UI
 
-**Owner:** Member 5 | **Git Branch:** `feat/member5-orchestrator-ui` | **Demo Slot:** `3:50 – 4:45`  
+**Owner:** Member 5 — Badhusha | **Git Branch:** `feat/member5-orchestrator-ui` | **Demo Slot:** `3:50 – 4:45`  
 **Rubric Ownership:** Versioning, Observability & Pipeline Orchestration (**15%**) + Integration, UI & Final PDF Report
 
 ---

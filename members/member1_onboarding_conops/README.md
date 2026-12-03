@@ -1,6 +1,6 @@
 # OpenSpec · Member 1: Case 1 (New-Hire Onboarding) + CONOPS & Unstructured KT/Vector Reconciler
 
-**Owner:** Member 1 | **Git Branch:** `feat/member1-onboarding-conops` | **Demo Slot:** `0:00 – 0:55`  
+**Owner:** Member 1 — Kaviya M. | **Git Branch:** `feat/member1-onboarding-conops` | **Demo Slot:** `0:00 – 0:55`  
 **Rubric Ownership:** Problem Formulation & CONOPS (**15%**) + Unstructured Adhoc/Vector Store (**part of 30% Data Pipeline**)
 
 ---

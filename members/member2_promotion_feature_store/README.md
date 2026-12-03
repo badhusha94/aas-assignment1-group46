@@ -1,6 +1,6 @@
 # OpenSpec · Member 2: Case 2 (Internal Promotion) + Unified Feature Store & Skew/Leakage/Fairness
 
-**Owner:** Member 2 | **Git Branch:** `feat/member2-promotion-features` | **Demo Slot:** `1:55 – 2:50`  
+**Owner:** Member 2 — Navin Balaji S. | **Git Branch:** `feat/member2-promotion-features` | **Demo Slot:** `1:55 – 2:50`  
 **Rubric Ownership:** Feature Store & Skew/Leakage Prevention (**20%**) + HITL Promotion Governance
 
 ---

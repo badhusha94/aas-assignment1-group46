@@ -35,13 +35,13 @@ This repository implements an end-to-end **Data & Feature Pipeline + Working Pro
 
 Every contributor owns **one complete end-to-end business case** (so everyone understands the full assignment!) **plus one core architecture pillar**:
 
-| Member | Vertical Business Journey (E2E) | Core Architecture Pillar | Folder & Branch |
-|---|---|---|---|
-| **Member 1** | **Case 1: New-Hire Onboarding** (`EMP-1001` Aarav) | **CONOPS + Unstructured Week-1 KT Reconciler & Vector Store** | `members/member1_onboarding_conops/` (`feat/member1-onboarding-conops`) |
-| **Member 2** | **Case 2: Internal Promotion** (`EMP-2042` Priya) | **Unified Feature Store + Skew/Leakage/Fairness + HITL Guard** | `members/member2_promotion_feature_store/` (`feat/member2-promotion-features`) |
-| **Member 3** | **Case 3: Work-Stack / PoC Shift** (`EMP-3088` Rohan) | **Prerequisite DAG Plan Generator + Rubric Mapper + Schedule Diff Engine** | `members/member3_poc_plan_schedule/` (`feat/member3-poc-plan-schedule`) |
-| **Member 4** | **Case 4: Adversarial Quarantine** (`EMP-9901..9903`) | **Bronze/Silver/OLAP/OLTP Storage + Quality Gates + DPDP PII & RBAC** | `members/member4_quarantine_storage_dq/` (`feat/member4-quarantine-storage-dq`) |
-| **Member 5** | **Production Cohort** (`batch_cohort.json`) | **DAG Orchestrator + Version/Rollback Registry + Drift Monitor + FastAPI/Streamlit UI** | `members/member5_orchestration_ui_drift/` (`feat/member5-orchestrator-ui`) |
+| Member | Contributor | Vertical Business Journey (E2E) | Core Architecture Pillar | Folder & Branch |
+|---|---|---|---|---|
+| **Member 1** | **Kaviya M.** | **Case 1: New-Hire Onboarding** (`EMP-1001` Aarav) | **CONOPS + Unstructured Week-1 KT Reconciler & Vector Store** | `members/member1_onboarding_conops/` (`feat/member1-onboarding-conops`) |
+| **Member 2** | **Navin Balaji S.** | **Case 2: Internal Promotion** (`EMP-2042` Priya) | **Unified Feature Store + Skew/Leakage/Fairness + HITL Guard** | `members/member2_promotion_feature_store/` (`feat/member2-promotion-features`) |
+| **Member 3** | **Ghumare Avishkar Rajendra** | **Case 3: Work-Stack / PoC Shift** (`EMP-3088` Rohan) | **Prerequisite DAG Plan Generator + Rubric Mapper + Schedule Diff Engine** | `members/member3_poc_plan_schedule/` (`feat/member3-poc-plan-schedule`) |
+| **Member 4** | **Yuwaraj T. K.** | **Case 4: Adversarial Quarantine** (`EMP-9901..9903`) | **Bronze/Silver/OLAP/OLTP Storage + Quality Gates + DPDP PII & RBAC** | `members/member4_quarantine_storage_dq/` (`feat/member4-quarantine-storage-dq`) |
+| **Member 5** | **Badhusha** | **Production Cohort** (`batch_cohort.json`) | **DAG Orchestrator + Version/Rollback Registry + Drift Monitor + FastAPI/Streamlit UI** | `members/member5_orchestration_ui_drift/` (`feat/member5-orchestrator-ui`) |
 
 ---
 

@@ -1,6 +1,6 @@
 # OpenSpec · Member 4: Case 4 (Adversarial Quarantine) + Multi-Layer Storage, Quality Gates & DPDP/RBAC
 
-**Owner:** Member 4 | **Git Branch:** `feat/member4-quarantine-storage-dq` | **Demo Slot:** `0:55 – 1:55`  
+**Owner:** Member 4 — Yuwaraj T. K. | **Git Branch:** `feat/member4-quarantine-storage-dq` | **Demo Slot:** `0:55 – 1:55`  
 **Rubric Ownership:** Data Pipeline, Multi-Layer Storage, Quality Gates & DPDP Controls (**30% — Highest Weight!**)
 
 ---
