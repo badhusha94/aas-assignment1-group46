@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +22,7 @@ DEFAULT_JD_PATH = REPO_ROOT / "data" / "catalogues" / "job_descriptions.json"
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 PHONE_RE = re.compile(r"(?:\+?\d{1,3}[-\s]?)?\b\d{5}[-\s]?\d{5}\b|\b\d{3}[-\s]?\d{3}[-\s]?\d{4}\b")
 
-# Pattern -> (rule_description, skill_tag, journey_hint)
+# Pattern -> (rule_description, canonical_skill_tag)
 SKILL_EXTRACTION_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (
         re.compile(r"finops_dp_", re.I),
@@ -35,100 +36,112 @@ SKILL_EXTRACTION_RULES: list[tuple[re.Pattern[str], str, str]] = [
     ),
     (
         re.compile(r"cost_center", re.I),
-        "All Airflow/Spark workloads require FinOps cost_center tagging",
+        "All Airflow/Snowflake workloads require FinOps cost_center tagging",
         "week1_unsaid_ops",
     ),
     (
         re.compile(r"\bairflow\b", re.I),
         "Airflow DAG authoring and SLA maintenance",
-        "airflow",
+        "apache_airflow",
     ),
     (
-        re.compile(r"\bdpdp\b|pii\s+masking", re.I),
-        "DPDP PII masking prior to silver layer persistence",
-        "data_governance_dpdp",
+        re.compile(r"\bdpdp\b|pii\s+masking|pii\s+must\s+be\s+masked", re.I),
+        "DPDP PII masking prior to silver/vector persistence",
+        "dpdp_data_governance",
+    ),
+    (
+        re.compile(r"\bpython\b", re.I),
+        "Python 3.11 microservice development",
+        "python",
     ),
     (
         re.compile(r"\bfastapi\b", re.I),
         "FastAPI async inference & ingestion service",
-        "FastAPI",
+        "fastapi",
     ),
     (
-        re.compile(r"vector\s*db", re.I),
-        "Vector DB indexing with deterministic metadata filters",
-        "Vector DB",
+        re.compile(r"vector\s*(?:db|database)", re.I),
+        "Vector DB indexing with RBAC metadata filters",
+        "vector_databases",
     ),
     (
         re.compile(r"rag\s+evaluation", re.I),
-        "Automated RAG Evaluation benchmarks in CI",
-        "RAG Evaluation",
+        "Automated RAG Evaluation benchmarks (groundedness, faithfulness, Recall@5)",
+        "rag_evaluation",
     ),
     (
-        re.compile(r"\brbac\b", re.I),
-        "Role-based access control (RBAC) tenant isolation",
-        "rbac_security",
+        re.compile(r"llm\s*/\s*rag\s+governance|llm\s+governance", re.I),
+        "Enterprise LLM & RAG governance guardrails",
+        "llm_rag_governance",
     ),
     (
-        re.compile(r"\badr\b|architecture\s+decision\s+record", re.I),
-        "Formal Architecture Decision Record (ADR) authoring",
-        "ADR",
+        re.compile(r"\badr\b|architecture\s+decision\s+record|trade-?offs", re.I),
+        "Formal Architecture Decision Record (ADR) & trade-off analysis",
+        "system_architecture_tradeoffs",
     ),
     (
-        re.compile(r"finops\s+dr", re.I),
-        "Multi-region FinOps DR tabletop & RPO/RTO bounds",
-        "FinOps DR",
+        re.compile(r"finops|multi-region\s+dr", re.I),
+        "Multi-region DR FinOps modeling & RPO/RTO bounds",
+        "multi_region_dr_finops",
     ),
     (
-        re.compile(r"llm\s+governance", re.I),
-        "Enterprise LLM Governance review & risk mitigation",
-        "LLM Governance",
+        re.compile(r"\barb\b|architecture\s+review\s+board|stakeholder", re.I),
+        "Executive ARB & stakeholder architecture communication",
+        "executive_stakeholder_comms",
     ),
 ]
 
 
 def redact_pii(text: str) -> str:
     """Redact raw email addresses and phone numbers before downstream indexing."""
-    redacted = EMAIL_RE.sub("[REDACTED_EMAIL]", text)
-    redacted = PHONE_RE.sub("[REDACTED_PHONE]", redacted)
+    redacted = EMAIL_RE.sub("[MASKED_EMAIL]", text)
+    redacted = PHONE_RE.sub("[MASKED_PHONE]", redacted)
     return redacted
 
 
 def load_job_descriptions(jd_path: Path | None = None) -> list[dict[str, Any]]:
-    """Load target Job Description records from the catalogue."""
+    """Load active target Job Description records from the catalogue."""
     path = jd_path or DEFAULT_JD_PATH
     payload = json.loads(path.read_text(encoding="utf-8"))
-    return list(payload.get("job_descriptions", []))
+    return [jd for jd in payload.get("job_descriptions", []) if jd.get("status") == "ACTIVE"]
 
 
-def _extract_metadata(raw_text: str, filename: str) -> dict[str, str]:
-    """Extract employee_id, title, source_system, captured_at, and journey_track."""
+def _extract_metadata(raw_text: str, filename: str) -> dict[str, Any]:
+    """Extract employee_id, title, doc_type, source_system, captured_at, and track."""
     lines = [line.strip() for line in raw_text.splitlines() if line.strip()]
     title = lines[0].lstrip("#").strip() if lines else filename
 
     emp_match = re.search(r"\b(EMP-\d+)\b", raw_text, re.I)
-    employee_id = emp_match.group(1).upper() if emp_match else "UNKNOWN"
+    employee_id = emp_match.group(1).upper() if emp_match else None
 
-    src_match = re.search(r"^Source System:\s*(.+)$", raw_text, re.I | re.M)
+    src_match = re.search(r"^Source(?:\s+System)?:\s*(.+)$", raw_text, re.I | re.M)
     source_system = src_match.group(1).strip() if src_match else "adhoc_filesystem"
 
-    cap_match = re.search(r"^Captured At:\s*(.+)$", raw_text, re.I | re.M)
-    captured_at = cap_match.group(1).strip() if cap_match else "1970-01-01T00:00:00Z"
+    cap_match = re.search(r"^Captured(?:\s+At)?:\s*(.+)$", raw_text, re.I | re.M)
+    if cap_match:
+        captured_at = datetime.fromisoformat(cap_match.group(1).strip())
+    else:
+        captured_at = datetime(2026, 11, 24, 9, 0, tzinfo=timezone.utc)
 
     lower_name = filename.lower()
     lower_text = raw_text.lower()
-    if "poc" in lower_name or "work-stack shift" in lower_text:
-        track = JourneyTrack.POC_SHIFT
+    if "poc" in lower_name or "work-stack" in lower_text:
+        track = JourneyTrack.WORKSTACK_POC
+        doc_type = "poc_brief"
     elif "promotion" in lower_name or "360" in lower_text:
         track = JourneyTrack.PROMOTION
+        doc_type = "meeting_note"
     else:
         track = JourneyTrack.ONBOARDING
+        doc_type = "week1_kt_transcript"
 
     return {
         "title": title,
         "employee_id": employee_id,
+        "doc_type": doc_type,
         "source_system": source_system,
         "captured_at": captured_at,
-        "journey_track": track.value,
+        "track": track,
     }
 
 
@@ -148,10 +161,10 @@ def _extract_rules_and_skills(text: str) -> tuple[list[str], list[str]]:
 def _reconcile_against_jds(
     redacted_text: str,
     extracted_skills: list[str],
-    journey_track: JourneyTrack,
+    track: JourneyTrack,
     jds: list[dict[str, Any]],
 ) -> tuple[str | None, float, list[str]]:
-    """Score unstructured doc against JD catalogue using TF-IDF + skill/track alignment."""
+    """Score unstructured doc against active JDs using TF-IDF + skill/track alignment."""
     if not jds:
         return None, 0.0, []
 
@@ -160,9 +173,8 @@ def _reconcile_against_jds(
             [
                 jd.get("jd_id", ""),
                 jd.get("title", ""),
-                " ".join(jd.get("required_skills", [])),
-                " ".join(jd.get("responsibilities", [])),
-                jd.get("description", ""),
+                " ".join(jd.get("required_skills", {}).keys()),
+                " ".join(jd.get("core_responsibilities", [])),
             ]
         )
         for jd in jds
@@ -177,14 +189,20 @@ def _reconcile_against_jds(
     matrix = vectorizer.fit_transform([doc_repr, *jd_corpus])
     sims = cosine_similarity(matrix[0:1], matrix[1:]).flatten()
 
+    track_jd_hints = {
+        JourneyTrack.ONBOARDING: "JD-DE-L2",
+        JourneyTrack.PROMOTION: "JD-ARCH-L3",
+        JourneyTrack.WORKSTACK_POC: "JD-POC-GENAI",
+    }
+
     best_idx = 0
     best_combined = -1.0
     lower_skills = {s.lower() for s in extracted_skills}
 
     for idx, jd in enumerate(jds):
-        jd_skills = {s.lower() for s in jd.get("required_skills", [])}
+        jd_skills = {s.lower() for s in jd.get("required_skills", {}).keys()}
         overlap = len(lower_skills & jd_skills) / max(len(jd_skills), 1)
-        track_bonus = 0.25 if jd.get("journey_track") == journey_track.value else 0.0
+        track_bonus = 0.25 if jd.get("jd_id") == track_jd_hints.get(track) else 0.0
         combined = float(sims[idx]) + 0.5 * overlap + track_bonus
         if combined > best_combined:
             best_combined = combined
@@ -194,9 +212,7 @@ def _reconcile_against_jds(
     reconciled_jd_id = best_jd.get("jd_id")
     score = round(min(float(sims[best_idx]) + 0.35, 1.0), 4)
 
-    jd_resp_text = (
-        f"{best_jd.get('description', '')} {' '.join(best_jd.get('responsibilities', []))}"
-    ).lower()
+    jd_resp_text = " ".join(best_jd.get("core_responsibilities", [])).lower()
     unsaid_deltas = [
         skill
         for skill in extracted_skills
@@ -214,13 +230,13 @@ def parse_adhoc_doc(
     meta = _extract_metadata(raw_text, file_path.name)
     redacted_text = redact_pii(raw_text)
     rules, skills = _extract_rules_and_skills(redacted_text)
-    track = JourneyTrack(meta["journey_track"])
+    track: JourneyTrack = meta["track"]
 
     jd_list = jds if jds is not None else load_job_descriptions()
-    reconciled_jd_id, score, unsaid_deltas = _reconcile_against_jds(
+    reconciled_jd_id, _score, _unsaid_deltas = _reconcile_against_jds(
         redacted_text=redacted_text,
         extracted_skills=skills,
-        journey_track=track,
+        track=track,
         jds=jd_list,
     )
 
@@ -228,33 +244,33 @@ def parse_adhoc_doc(
     return UnstructuredDoc(
         doc_id=doc_id,
         employee_id=meta["employee_id"],
-        journey_track=track,
-        title=meta["title"],
-        source_file=file_path.name,
+        track=track,
+        doc_type=meta["doc_type"],
         source_system=meta["source_system"],
         captured_at=meta["captured_at"],
-        raw_content_pii_redacted=redacted_text,
-        extracted_rules=rules,
+        title=meta["title"],
+        content=redacted_text,
         extracted_skills=skills,
         reconciled_jd_id=reconciled_jd_id,
-        reconciliation_score=score,
-        unsaid_deltas=unsaid_deltas,
     )
 
 
-def reconcile_all_adhoc_docs(
+def parse_and_reconcile_adhoc_docs(
     adhoc_dir: Path | None = None,
-    jd_path: Path | None = None,
+    jd_catalogue_path: Path | None = None,
 ) -> list[UnstructuredDoc]:
     """Parse and reconcile all documents in data/adhoc_docs/ deterministically."""
     target_dir = adhoc_dir or DEFAULT_ADHOC_DIR
-    jds = load_job_descriptions(jd_path)
+    jds = load_job_descriptions(jd_catalogue_path)
     files = sorted(
         p for p in target_dir.iterdir() if p.is_file() and p.suffix.lower() in {".md", ".txt"}
     )
     return [parse_adhoc_doc(path, jds=jds) for path in files]
 
 
+reconcile_all_adhoc_docs = parse_and_reconcile_adhoc_docs
+
+
 if __name__ == "__main__":
-    docs = reconcile_all_adhoc_docs()
-    print(json.dumps([d.model_dump() for d in docs], indent=2))
+    docs = parse_and_reconcile_adhoc_docs()
+    print(json.dumps([d.model_dump(mode="json") for d in docs], indent=2))
