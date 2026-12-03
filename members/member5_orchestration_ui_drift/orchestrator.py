@@ -64,29 +64,29 @@ _PII_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
 
 
 def get_module_integration_status() -> dict[str, str]:
-    """Report whether each member's stage is running live merged code or M5 adapter."""
+    """Report whether each member folder is running live merged code or M5 adapter."""
     status: dict[str, str] = {
-        "stage1_conops_onboarding": "LIVE (Kaviya M.)",
-        "stage5_orchestration_ui": "LIVE (Badhusha)",
+        "member1_onboarding_conops": "LIVE (Kaviya M.)",
+        "member5_orchestration_ui_drift": "LIVE (Badhusha)",
     }
-    try:
-        import members.member4_quarantine_storage_dq.ingestion  # noqa: F401
-
-        status["stage2_quality_dpdp"] = "LIVE (Yuwaraj T. K.)"
-    except ImportError:
-        status["stage2_quality_dpdp"] = "ADAPTER PREVIEW (awaiting Yuwaraj T. K. PR)"
     try:
         import members.member2_promotion_feature_store.feature_store  # noqa: F401
 
-        status["stage3_feature_store"] = "LIVE (Navin Balaji S.)"
+        status["member2_promotion_feature_store"] = "LIVE (Navin Balaji S.)"
     except ImportError:
-        status["stage3_feature_store"] = "ADAPTER PREVIEW (awaiting Navin Balaji S. PR)"
+        status["member2_promotion_feature_store"] = "ADAPTER PREVIEW (awaiting Navin Balaji S. PR)"
     try:
         import members.member3_poc_plan_schedule.schedule_engine  # noqa: F401
 
-        status["stage4_plan_schedule"] = "LIVE (Ghumare Avishkar Rajendra)"
+        status["member3_poc_plan_schedule"] = "LIVE (Ghumare Avishkar Rajendra)"
     except ImportError:
-        status["stage4_plan_schedule"] = "ADAPTER PREVIEW (awaiting Avishkar PR)"
+        status["member3_poc_plan_schedule"] = "ADAPTER PREVIEW (awaiting Avishkar PR)"
+    try:
+        import members.member4_quarantine_storage_dq.ingestion  # noqa: F401
+
+        status["member4_quarantine_storage_dq"] = "LIVE (Yuwaraj T. K.)"
+    except ImportError:
+        status["member4_quarantine_storage_dq"] = "ADAPTER PREVIEW (awaiting Yuwaraj T. K. PR)"
     return status
 
 

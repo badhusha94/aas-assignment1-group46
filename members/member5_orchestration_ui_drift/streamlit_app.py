@@ -1,4 +1,4 @@
-"""Executive Demo UI for AIML ZG509 Assignment 1 — Group 46."""
+"""Executive Demo UI for AIML ZG509 Assignment 1 — Aligned 1:1 with members/ folders."""
 
 from __future__ import annotations
 
@@ -44,27 +44,25 @@ if "pipeline_result" not in st.session_state:
 res = st.session_state["pipeline_result"]
 integration_status = get_module_integration_status()
 
-# Top Integration Status Strip (explains Live vs Adapter Preview transparently)
-with st.expander("Pipeline Integration Status (Live Merged Modules vs. M5 Adapter Preview)", expanded=False):
+with st.expander("Repository Folder Integration Status (members/member1..5)", expanded=True):
     st.caption(
-        "Stages built by teammates not yet merged to `main` automatically run through Member 5's "
-        "contract-compatible adapters so the full end-to-end demo works today, and switch to `LIVE` "
-        "automatically when their PRs merge."
+        "Each tab below maps 1-to-1 to a folder in `members/`. Unmerged teammate folders run via "
+        "Member 5's contract-compatible adapters so the end-to-end demo works today, and switch to "
+        "`LIVE` automatically when their PRs merge to `main`."
     )
     cols = st.columns(5)
-    labels = [
-        ("Stage 1 · Onboarding", integration_status["stage1_conops_onboarding"]),
-        ("Stage 2 · Quality/DPDP", integration_status["stage2_quality_dpdp"]),
-        ("Stage 3 · Feature Store", integration_status["stage3_feature_store"]),
-        ("Stage 4 · Plan/Schedule", integration_status["stage4_plan_schedule"]),
-        ("Stage 5 · Orchestrator/UI", integration_status["stage5_orchestration_ui"]),
+    folder_cards = [
+        ("1 · member1_onboarding_conops", integration_status["member1_onboarding_conops"]),
+        ("2 · member2_promotion_feature_store", integration_status["member2_promotion_feature_store"]),
+        ("3 · member3_poc_plan_schedule", integration_status["member3_poc_plan_schedule"]),
+        ("4 · member4_quarantine_storage_dq", integration_status["member4_quarantine_storage_dq"]),
+        ("5 · member5_orchestration_ui_drift", integration_status["member5_orchestration_ui_drift"]),
     ]
-    for col, (title, st_txt) in zip(cols, labels):
-        is_live = st_txt.startswith("LIVE")
-        if is_live:
-            col.success(f"**{title}**\n\n{st_txt}")
+    for col, (folder_label, st_txt) in zip(cols, folder_cards):
+        if st_txt.startswith("LIVE"):
+            col.success(f"**{folder_label}**\n\n{st_txt}")
         else:
-            col.warning(f"**{title}**\n\n{st_txt}")
+            col.warning(f"**{folder_label}**\n\n{st_txt}")
 
 with st.sidebar:
     st.header("Demo Controls")
@@ -90,36 +88,37 @@ with st.sidebar:
     st.metric("Active Drift Alerts", len(res["drift"]["alerts"]))
 
     st.markdown("---")
-    st.subheader("Group 46 Team")
+    st.subheader("Group 46 Ownership (members/)")
     st.markdown(
         """
-        - **Kaviya M.** — CONOPS & Onboarding
-        - **Yuwaraj T. K.** — Quality Gates & DPDP
-        - **Navin Balaji S.** — Feature Store & Fairness
-        - **Ghumare Avishkar Rajendra** — Plans & Schedule
-        - **Badhusha** — Orchestrator, Drift & UI
+        1. **Kaviya M.** — `member1_onboarding_conops`
+        2. **Navin Balaji S.** — `member2_promotion_feature_store`
+        3. **Ghumare Avishkar Rajendra** — `member3_poc_plan_schedule`
+        4. **Yuwaraj T. K.** — `member4_quarantine_storage_dq`
+        5. **Badhusha** — `member5_orchestration_ui_drift`
         """
     )
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
-        "1. CONOPS & Onboarding",
-        "2. Quality Gates & DPDP",
-        "3. Feature Store & Fairness",
-        "4. Plans, Rubrics & Schedule",
-        "5. Orchestration & Drift",
+        "1. Onboarding & CONOPS",
+        "2. Promotion & Feature Store",
+        "3. PoC Shift, Plans & Schedule",
+        "4. Quarantine, Storage & DPDP",
+        "5. Cohort Ops, Versioning & Drift",
     ]
 )
 
 # ---------------------------------------------------------------------------
-# TAB 1: CONOPS & CASE 1 ONBOARDING
+# TAB 1: member1_onboarding_conops (Kaviya M.)
 # ---------------------------------------------------------------------------
 with tab1:
-    st.subheader("Stage 1: CONOPS & Week-1 'Unsaid' Expectation Reconciliation")
+    st.subheader("Member 1 — Kaviya M. (`members/member1_onboarding_conops/`)")
+    st.caption(f"Status: **{integration_status['member1_onboarding_conops']}** · Vertical: Case 1 (New-Hire Onboarding) · Pillar: CONOPS & Vector KT Reconciler")
     st.info(
         "**What This Solves:** Static training catalogues miss real Week-1 expectations. "
-        "We reconcile Aarav Mehta's (`EMP-1001`) Teams/Slack KT transcript against his official JD "
-        "(`JD-DE-L2`) using our Vector Store so hidden operational rules become part of his onboarding plan."
+        "Aarav Mehta's (`EMP-1001`) Teams/Slack KT transcript is parsed, PII-scrubbed, and reconciled "
+        "against `JD-DE-L2` via our TF-IDF Vector Store so hidden rules become part of his onboarding plan."
     )
 
     c1 = run_case1_onboarding_walkthrough()
@@ -165,83 +164,15 @@ with tab1:
     st.dataframe(hits_df, width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
-# TAB 2: QUALITY GATES, STORAGE & DPDP RBAC
+# TAB 2: member2_promotion_feature_store (Navin Balaji S.)
 # ---------------------------------------------------------------------------
 with tab2:
-    st.subheader("Stage 2: Data Quality Gates, Quarantine & India DPDP Privacy")
+    st.subheader("Member 2 — Navin Balaji S. (`members/member2_promotion_feature_store/`)")
+    st.caption(f"Status: **{integration_status['member2_promotion_feature_store']}** · Vertical: Case 2 (Internal Promotion) · Pillar: Unified Feature Store, Skew/Leakage/Fairness & HITL")
     st.info(
-        "**What This Solves:** Prevents malformed records, exposed PII, expired JDs, or contradictory "
-        "appraisals from corrupting AI plans. Clean records flow into **Bronze → Silver Parquet → DuckDB OLAP → SQLite OLTP**, "
-        "while bad records (`Case 4`) are masked and isolated in **Quarantine**."
-    )
-
-    k1, k2, k3 = st.columns(3)
-    total_rec = len(res["quality_gates"]["passed_ids"]) + len(res["quality_gates"]["quarantined"])
-    k1.metric("Total Ingested Records", total_rec)
-    k2.metric("Passed to Silver & Feature Store", len(res["quality_gates"]["passed_ids"]))
-    k3.metric("Quarantined (Blocked)", len(res["quality_gates"]["quarantined"]))
-
-    col_pass, col_quar = st.columns(2)
-    with col_pass:
-        st.markdown("#### Passed Records (Cases 1–3 + Cohort)")
-        pass_rows = [
-            {
-                "Employee ID": eid,
-                "Track": res["features"][eid]["track"] if eid in res["features"] else "—",
-                "Gate Status": "PASSED",
-            }
-            for eid in res["quality_gates"]["passed_ids"]
-        ]
-        st.dataframe(pd.DataFrame(pass_rows), width="stretch", hide_index=True)
-
-    with col_quar:
-        st.markdown("#### Quarantined Records (Case 4 Blocked)")
-        q_rows = [
-            {
-                "Record ID": q["record_id"],
-                "Employee ID": q["employee_id"],
-                "PII Masked (DPDP)": ", ".join(q["pii_fields_masked"]) or "None",
-                "Failure Reasons": ", ".join(q["failure_reasons"]),
-            }
-            for q in res["quality_gates"]["quarantined"]
-        ]
-        st.dataframe(pd.DataFrame(q_rows), width="stretch", hide_index=True)
-
-    st.markdown("#### Interactive RBAC & Human-in-the-Loop Preview (`EMP-2042` Priya Nair)")
-    priya_raw = json.loads((DEFAULT_DATA_DIR / "profiles" / "case2_internal_promotion.json").read_text())
-    role_rules = {
-        "employee": {
-            "Visible": "Own Learning Plan, Module Deadlines, Evaluation Rubrics, Sanitized Summary",
-            "Hidden (DPDP/HR)": "Raw 360 Peer Attributions, Promotion Committee Flags, Internal Notes",
-        },
-        "reporting_manager": {
-            "Visible": "Direct Report Plan, Weekly Capacity, Week-1 Unsaid Notes, Evaluation Sign-Offs",
-            "Hidden (DPDP/HR)": "Personal Phone, Aadhaar/PAN, Raw Government IDs",
-        },
-        "ld_partner": {
-            "Visible": "Anonymized Cohort Skill Gaps, Quarantine Metrics, Shift Fairness Parity",
-            "Hidden (DPDP/HR)": "Individual Appraisal Ratings, Promotion Approval Authority",
-        },
-        "sme_assessor": {
-            "Visible": "Assigned Hands-On Deliverable, Numeric Pass Threshold (>= 4.0/5.0)",
-            "Hidden (DPDP/HR)": "HRMS Leave Days, Appraisal Ratings, Interview Notes",
-        },
-    }
-    r_info = role_rules[selected_role]
-    st.warning(
-        f"**Active Role:** `{selected_role}` · **Allowed:** {r_info['Visible']} · "
-        f"**Restricted:** {r_info['Hidden (DPDP/HR)']} · **Employee:** {priya_raw['full_name']}"
-    )
-
-# ---------------------------------------------------------------------------
-# TAB 3: UNIFIED FEATURE STORE & FAIRNESS
-# ---------------------------------------------------------------------------
-with tab3:
-    st.subheader("Stage 3: Unified Feature Store (Zero Skew, Zero Leakage & Fairness Parity)")
-    st.info(
-        "**What This Solves:** Both offline batch jobs and live API serving call the exact same `compute_features()` "
-        "logic (`max_abs_diff = 0.0`). Future outcomes (`future_*`) are stripped to stop data leakage, and "
-        "rotational shifts / approved leave never penalize readiness scores."
+        "**What This Solves:** Evaluates Priya Nair (`EMP-2042`) from `JD-DE-L2` → `JD-ARCH-L3` while guaranteeing: "
+        "(1) **Zero Training-Serving Skew** (`offline == online`), (2) **Zero Data Leakage** (`future_*` stripped), "
+        "(3) **Shift/Leave Fairness Parity**, and (4) **HITL Guard** (AI never auto-approves promotions)."
     )
 
     s1, s2, s3 = st.columns(3)
@@ -250,44 +181,44 @@ with tab3:
     s2.success("**Data Leakage Guard**\n\nStripped `future_post_training_score`, `future_promotion_outcome`")
     s3.success("**Fairness Parity**\n\nNeutralized `rotational_shift_flag` & `approved_leave_days`")
 
-    st.markdown("#### Computed Feature Matrix Across All 6 Clean Employees")
-    feat_rows = []
-    for f in res["features"].values():
-        feat_rows.append(
-            {
-                "Employee ID": f["employee_id"],
-                "Journey Track": f["track"],
-                "JD Match": f"{round(f['jd_skill_match_score'] * 100)}%",
-                "Critical Gaps": f["critical_skill_gap_count"],
-                "Promo Gap": f["promotion_readiness_gap"],
-                "Stack Delta": f["workstack_delta_score"],
-                "Weekly Hrs": f["weekly_available_hours"],
-                "Missing Skills": ", ".join(f["missing_skills"]),
-            }
-        )
+    st.markdown("#### Unified Feature Matrix Across All 6 Clean Employees")
+    feat_rows = [
+        {
+            "Employee ID": f["employee_id"],
+            "Journey Track": f["track"],
+            "JD Match": f"{round(f['jd_skill_match_score'] * 100)}%",
+            "Critical Gaps": f["critical_skill_gap_count"],
+            "Promo Gap": f["promotion_readiness_gap"],
+            "Stack Delta": f["workstack_delta_score"],
+            "Weekly Hrs": f["weekly_available_hours"],
+            "Missing Skills": ", ".join(f["missing_skills"]),
+        }
+        for f in res["features"].values()
+    ]
     st.dataframe(pd.DataFrame(feat_rows), width="stretch", hide_index=True)
 
-    with st.expander("Verify Offline vs. Online Feature Parity & Leakage Metadata"):
+    with st.expander("Verify Offline vs. Online Feature Parity"):
         st.dataframe(pd.DataFrame(res["parity_checks"]), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
-# TAB 4: PLANS, RUBRICS & DYNAMIC SCHEDULE
+# TAB 3: member3_poc_plan_schedule (Ghumare Avishkar Rajendra)
 # ---------------------------------------------------------------------------
-with tab4:
-    st.subheader("Stage 4: Prerequisite-Ordered Plans, SME Rubrics & Live Schedule Recalculation")
+with tab3:
+    st.subheader("Member 3 — Ghumare Avishkar Rajendra (`members/member3_poc_plan_schedule/`)")
+    st.caption(f"Status: **{integration_status['member3_poc_plan_schedule']}** · Vertical: Case 3 (Work-Stack / PoC Shift) · Pillar: Prerequisite DAG Plans, SME Rubrics & Dynamic Schedule")
     st.info(
-        "**What This Solves:** Builds a prerequisite-ordered learning plan with hands-on SME evaluation rubrics "
-        "for Onboarding, Promotion, and Work-Stack PoC cases. When a release crunch or travel event cuts study bandwidth, "
-        "the engine shifts dates (`v1 → v2`) without breaking any prerequisite order."
+        "**What This Solves:** Builds prerequisite-ordered training plans with hands-on SME rubrics across "
+        "Onboarding (`EMP-1001`), Promotion (`EMP-2042`), and Rohan's 4-week GenAI RAG PoC (`EMP-3088`). "
+        "Triggering a disruption event recalculates dates (`v1 → v2`) without breaking prerequisites."
     )
 
     emp_choice = st.selectbox(
         "Select Employee Case to Inspect",
-        ["EMP-1001", "EMP-2042", "EMP-3088"],
+        ["EMP-3088", "EMP-1001", "EMP-2042"],
         format_func=lambda eid: {
+            "EMP-3088": "Case 3: EMP-3088 — Rohan Kulkarni (Work-Stack / PoC Shift)",
             "EMP-1001": "Case 1: EMP-1001 — Aarav Mehta (New-Hire Onboarding)",
             "EMP-2042": "Case 2: EMP-2042 — Priya Nair (Internal Promotion)",
-            "EMP-3088": "Case 3: EMP-3088 — Rohan Kulkarni (Work-Stack / PoC Shift)",
         }[eid],
     )
     evt_map = {
@@ -344,22 +275,91 @@ with tab4:
             f"Bandwidth changed `{diff['old_weekly_hours']} → {diff['new_weekly_hours']} hrs/wk` · "
             f"**Prerequisites Preserved:** `{diff['prerequisites_preserved']}`"
         )
-        diff_df = pd.DataFrame(diff["module_shifts"])
-        st.dataframe(diff_df, width="stretch", hide_index=True)
+        st.dataframe(pd.DataFrame(diff["module_shifts"]), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
-# TAB 5: ORCHESTRATION, VERSIONING & DRIFT
+# TAB 4: member4_quarantine_storage_dq (Yuwaraj T. K.)
+# ---------------------------------------------------------------------------
+with tab4:
+    st.subheader("Member 4 — Yuwaraj T. K. (`members/member4_quarantine_storage_dq/`)")
+    st.caption(f"Status: **{integration_status['member4_quarantine_storage_dq']}** · Vertical: Case 4 (Adversarial Quarantine) · Pillar: Multi-Layer Storage, Quality Gates & DPDP RBAC")
+    st.info(
+        "**What This Solves:** Prevents malformed HR feeds, exposed Aadhaar/PAN numbers, expired JDs, "
+        "or contradictory appraisals from corrupting AI plans. Clean records flow into **Bronze → Silver Parquet → "
+        "DuckDB OLAP → SQLite OLTP**, while `Case 4` (`REC-4001..4003`) is masked and quarantined."
+    )
+
+    k1, k2, k3 = st.columns(3)
+    total_rec = len(res["quality_gates"]["passed_ids"]) + len(res["quality_gates"]["quarantined"])
+    k1.metric("Total Ingested Records", total_rec)
+    k2.metric("Passed to Silver & Feature Store", len(res["quality_gates"]["passed_ids"]))
+    k3.metric("Quarantined (Blocked)", len(res["quality_gates"]["quarantined"]))
+
+    col_pass, col_quar = st.columns(2)
+    with col_pass:
+        st.markdown("#### Passed Records (Cases 1–3 + Cohort)")
+        pass_rows = [
+            {
+                "Employee ID": eid,
+                "Track": res["features"][eid]["track"] if eid in res["features"] else "—",
+                "Gate Status": "PASSED",
+            }
+            for eid in res["quality_gates"]["passed_ids"]
+        ]
+        st.dataframe(pd.DataFrame(pass_rows), width="stretch", hide_index=True)
+
+    with col_quar:
+        st.markdown("#### Quarantined Records (Case 4 Blocked)")
+        q_rows = [
+            {
+                "Record ID": q["record_id"],
+                "Employee ID": q["employee_id"],
+                "PII Masked (DPDP)": ", ".join(q["pii_fields_masked"]) or "None",
+                "Failure Reasons": ", ".join(q["failure_reasons"]),
+            }
+            for q in res["quality_gates"]["quarantined"]
+        ]
+        st.dataframe(pd.DataFrame(q_rows), width="stretch", hide_index=True)
+
+    st.markdown("#### Interactive RBAC & DPDP Visibility Preview (`EMP-2042` Priya Nair)")
+    priya_raw = json.loads((DEFAULT_DATA_DIR / "profiles" / "case2_internal_promotion.json").read_text())
+    role_rules = {
+        "employee": {
+            "Visible": "Own Learning Plan, Module Deadlines, Evaluation Rubrics, Sanitized Summary",
+            "Hidden (DPDP/HR)": "Raw 360 Peer Attributions, Promotion Committee Flags, Internal Notes",
+        },
+        "reporting_manager": {
+            "Visible": "Direct Report Plan, Weekly Capacity, Week-1 Unsaid Notes, Evaluation Sign-Offs",
+            "Hidden (DPDP/HR)": "Personal Phone, Aadhaar/PAN, Raw Government IDs",
+        },
+        "ld_partner": {
+            "Visible": "Anonymized Cohort Skill Gaps, Quarantine Metrics, Shift Fairness Parity",
+            "Hidden (DPDP/HR)": "Individual Appraisal Ratings, Promotion Approval Authority",
+        },
+        "sme_assessor": {
+            "Visible": "Assigned Hands-On Deliverable, Numeric Pass Threshold (>= 4.0/5.0)",
+            "Hidden (DPDP/HR)": "HRMS Leave Days, Appraisal Ratings, Interview Notes",
+        },
+    }
+    r_info = role_rules[selected_role]
+    st.warning(
+        f"**Active Role:** `{selected_role}` · **Allowed:** {r_info['Visible']} · "
+        f"**Restricted:** {r_info['Hidden (DPDP/HR)']} · **Employee:** {priya_raw['full_name']}"
+    )
+
+# ---------------------------------------------------------------------------
+# TAB 5: member5_orchestration_ui_drift (Badhusha)
 # ---------------------------------------------------------------------------
 with tab5:
-    st.subheader("Stage 5: DAG Orchestration, Version Rollback & Drift Monitoring")
+    st.subheader("Member 5 — Badhusha (`members/member5_orchestration_ui_drift/`)")
+    st.caption(f"Status: **{integration_status['member5_orchestration_ui_drift']}** · Vertical: Production Cohort (`batch_cohort.json`) · Pillar: DAG Orchestrator, Versioning/Rollback & Drift Monitor")
     st.info(
-        "**What This Solves:** Automates all 5 stages with stage-level latency logging (`pipeline_runs.jsonl`), "
-        "hashes datasets/plans with SHA-256 for full reproducibility & `v2 → v1` rollback, and monitors JD & schedule drift."
+        "**What This Solves:** Automates the 5-stage workflow with stage-level latency logging (`pipeline_runs.jsonl`), "
+        "hashes datasets/plans with SHA-256 for reproducibility & `v2 → v1` rollback, and monitors JD & schedule drift."
     )
 
     st.markdown("#### Latest Pipeline Run — Stage-by-Stage Execution Telemetry")
-    stage_df = pd.DataFrame(res["stages"])
-    st.dataframe(stage_df, width="stretch", hide_index=True)
+    st.dataframe(pd.DataFrame(res["stages"]), width="stretch", hide_index=True)
 
     col_rb, col_dr = st.columns(2)
     with col_rb:
