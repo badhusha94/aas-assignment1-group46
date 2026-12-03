@@ -1,0 +1,83 @@
+{
+  "spec_version": "1.0.0",
+  "owner": "member1_onboarding_conops",
+  "journeys_covered": ["onboarding", "promotion", "poc_shift"],
+  "business_metrics": [
+    {
+      "id": "BUS-01",
+      "name": "plan_relevance",
+      "description": "Manager and learner rated relevance of generated learning plan modules to real day-1/target role work",
+      "operator": ">=",
+      "target": 0.85,
+      "unit": "ratio",
+      "measurement_window": "per_cohort_30d"
+    },
+    {
+      "id": "BUS-02",
+      "name": "skill_lift",
+      "description": "Mean competency rubric score improvement from baseline assessment to post-plan SME sign-off",
+      "operator": ">=",
+      "target": 1.0,
+      "unit": "rubric_points_0_to_5",
+      "measurement_window": "90d_onboarding_or_shift"
+    }
+  ],
+  "ml_ai_metrics": [
+    {
+      "id": "ML-01",
+      "name": "rubric_clarity",
+      "description": "SME assessor and learner survey rating on clarity of extracted skill gaps and rubric criteria",
+      "operator": ">=",
+      "target": 4.2,
+      "unit": "score_out_of_5",
+      "measurement_window": "per_assessment_cycle"
+    },
+    {
+      "id": "ML-02",
+      "name": "jd_reconciliation_precision_at_3",
+      "description": "Proportion of unstructured docs whose top-3 vector/reconciliation results include the target JD and required modules",
+      "operator": ">=",
+      "target": 0.9,
+      "unit": "ratio",
+      "measurement_window": "per_index_build"
+    },
+    {
+      "id": "ML-03",
+      "name": "shift_leave_fairness_parity_diff",
+      "description": "Maximum absolute difference in readiness/completion fairness between employees with approved leave or crunch/rotational shifts vs. baseline",
+      "operator": "<=",
+      "target": 0.05,
+      "unit": "ratio_diff",
+      "measurement_window": "quarterly_audit"
+    }
+  ],
+  "non_functional_requirements": [
+    {
+      "id": "NFR-01",
+      "name": "schedule_update_latency_ms",
+      "description": "End-to-end p95 latency to recompute weekly learning plan upon an event-driven trigger (e.g., EVT-CRUNCH-1001)",
+      "operator": "<",
+      "target": 500,
+      "unit": "ms",
+      "run_mode": "event_driven"
+    },
+    {
+      "id": "NFR-02",
+      "name": "auditability",
+      "description": "Percentage of recommendations, document extractions, and schedule changes carrying full source provenance and human-override logs",
+      "operator": "==",
+      "target": 1.0,
+      "unit": "ratio",
+      "run_mode": "all"
+    },
+    {
+      "id": "NFR-03",
+      "name": "pii_leakage_rate",
+      "description": "Proportion of persisted vector chunks containing unredacted PII (email, phone, government ID)",
+      "operator": "==",
+      "target": 0.0,
+      "unit": "ratio",
+      "run_mode": "all"
+    }
+  ]
+}
