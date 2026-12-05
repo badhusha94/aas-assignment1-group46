@@ -94,3 +94,39 @@ def filter_for_role(payload: dict, role: GovernanceRole) -> dict:
             raise ValueError(f"Unsupported governance role: {role!r}") from exc
 
     result = deepcopy(payload)
+
+    if role == GovernanceRole.EMPLOYEE:
+        return _remove_keys_recursive(
+            result,
+            {"feedback_360_notes", "interview_positives", "interview_gaps", "raw_metadata"},
+        )
+
+    if role == GovernanceRole.MANAGER:
+        cleaned = _remove_keys_recursive(
+            result,
+            {"email", "phone", "phone_number", "mobile", "aadhaar", "aadhaar_number", "pan", "pan_number"},
+        )
+        if "raw_metadata" in cleaned:
+            cleaned["raw_metadata"] = _remove_future_metadata(cleaned["raw_metadata"])
+        return cleaned
+
+    if role == GovernanceRole.LD_PARTNER:
+        cleaned = _remove_keys_recursive(result, {"appraisal_ratings"})
+        if "full_name" in cleaned:
+            emp_id = cleaned.get("employee_id", "UNKNOWN")
+            cleaned["full_name"] = f"REDACTED_{emp_id}"
+        return cleaned
+
+    if role == GovernanceRole.SME_ASSESSOR:
+        return _remove_keys_recursive(
+            result,
+            {
+                "appraisal_ratings",
+                "interview_positives",
+                "interview_gaps",
+                "approved_leave_days",
+                "rotational_shift_flag",
+            },
+        )
+
+    return result

@@ -75,6 +75,9 @@ def _vector_to_record(vec: FeatureVector) -> dict:
 
 
 def _ensure_online_table(conn: sqlite3.Connection) -> None:
+    cols = {row[1] for row in conn.execute("PRAGMA table_info(online_features)").fetchall()}
+    if cols and "track" not in cols:
+        conn.execute("DROP TABLE online_features")
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS online_features (

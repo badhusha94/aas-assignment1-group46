@@ -1,0 +1,407 @@
+{
+  "integration_status": {
+    "member1_onboarding_conops": "LIVE (Kaviya M.)",
+    "member5_orchestration_ui_drift": "LIVE (Badhusha)",
+    "member2_promotion_feature_store": "LIVE (Navin Balaji S.)",
+    "member3_poc_plan_schedule": "LIVE (Ghumare Avishkar Rajendra)",
+    "member4_quarantine_storage_dq": "LIVE (Yuwaraj T. K.)"
+  },
+  "run_id": "RUN-CCCDE750",
+  "stages": [
+    {
+      "stage": "stage1_ingestion_quality_gates",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_ms": 90.249
+    },
+    {
+      "stage": "stage2_unstructured_vector",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_ms": 8.388
+    },
+    {
+      "stage": "stage3_unified_feature_store",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_ms": 52.694
+    },
+    {
+      "stage": "stage4_plan_rubric_schedule",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_ms": 9.2
+    },
+    {
+      "stage": "stage5_versioning_and_drift",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_ms": 1.524
+    }
+  ],
+  "passed_ids": [
+    "EMP-5001",
+    "EMP-5002",
+    "EMP-5003",
+    "EMP-1001",
+    "EMP-2042",
+    "EMP-3088"
+  ],
+  "quarantined": [
+    {
+      "record_id": "REC-4001",
+      "employee_id": "EMP-9901",
+      "status": "QUARANTINED",
+      "checked_at": "2026-12-05T18:05:15.570936Z",
+      "checks_passed": [
+        "DPDP_CONSENT",
+        "FEEDBACK_CONTRADICTION"
+      ],
+      "failure_reasons": [
+        "MANDATORY_FIELDS",
+        "ACTIVE_JD_VERSION",
+        "SCHEDULE_FEED_PRESENT"
+      ],
+      "pii_fields_masked": [
+        "AADHAAR",
+        "EMAIL",
+        "PAN",
+        "PHONE"
+      ],
+      "quarantine_path": "/Volumes/ADATA/BITSSem2/AAS/assignment1/storage/quarantine/REC-4001.json",
+      "cleaned_profile": null
+    },
+    {
+      "record_id": "REC-4002",
+      "employee_id": "EMP-9902",
+      "status": "QUARANTINED",
+      "checked_at": "2026-12-05T18:05:15.571314Z",
+      "checks_passed": [
+        "DPDP_CONSENT",
+        "MANDATORY_FIELDS"
+      ],
+      "failure_reasons": [
+        "ACTIVE_JD_VERSION",
+        "FEEDBACK_CONTRADICTION",
+        "SCHEDULE_FEED_PRESENT"
+      ],
+      "pii_fields_masked": [],
+      "quarantine_path": "/Volumes/ADATA/BITSSem2/AAS/assignment1/storage/quarantine/REC-4002.json",
+      "cleaned_profile": null
+    },
+    {
+      "record_id": "REC-4003",
+      "employee_id": "EMP-9903",
+      "status": "QUARANTINED",
+      "checked_at": "2026-12-05T18:05:15.571497Z",
+      "checks_passed": [
+        "FEEDBACK_CONTRADICTION"
+      ],
+      "failure_reasons": [
+        "DPDP_CONSENT",
+        "MANDATORY_FIELDS",
+        "ACTIVE_JD_VERSION",
+        "SCHEDULE_FEED_PRESENT"
+      ],
+      "pii_fields_masked": [],
+      "quarantine_path": "/Volumes/ADATA/BITSSem2/AAS/assignment1/storage/quarantine/REC-4003.json",
+      "cleaned_profile": null
+    }
+  ],
+  "parity_checks": [
+    {
+      "employee_id": "EMP-5001",
+      "max_abs_diff": 0.0,
+      "skew_detected": false,
+      "checked_fields": [
+        "jd_skill_match_score",
+        "critical_skill_gap_count",
+        "interview_or_appraisal_gap_severity",
+        "week1_unsaid_delta_score",
+        "promotion_readiness_gap",
+        "workstack_delta_score",
+        "ramp_up_urgency_score",
+        "weekly_available_hours",
+        "upcoming_high_load_days"
+      ]
+    },
+    {
+      "employee_id": "EMP-5002",
+      "max_abs_diff": 0.0,
+      "skew_detected": false,
+      "checked_fields": [
+        "jd_skill_match_score",
+        "critical_skill_gap_count",
+        "interview_or_appraisal_gap_severity",
+        "week1_unsaid_delta_score",
+        "promotion_readiness_gap",
+        "workstack_delta_score",
+        "ramp_up_urgency_score",
+        "weekly_available_hours",
+        "upcoming_high_load_days"
+      ]
+    },
+    {
+      "employee_id": "EMP-5003",
+      "max_abs_diff": 0.0,
+      "skew_detected": false,
+      "checked_fields": [
+        "jd_skill_match_score",
+        "critical_skill_gap_count",
+        "interview_or_appraisal_gap_severity",
+        "week1_unsaid_delta_score",
+        "promotion_readiness_gap",
+        "workstack_delta_score",
+        "ramp_up_urgency_score",
+        "weekly_available_hours",
+        "upcoming_high_load_days"
+      ]
+    }
+  ],
+  "comparison_table": [
+    {
+      "employee_id": "EMP-1001",
+      "track": "new_hire_onboarding",
+      "module_count": 4,
+      "old_weekly_hours": 6.0,
+      "new_weekly_hours": 1.5,
+      "v1_completion_date": "2026-12-22",
+      "v2_completion_date": "2027-02-11",
+      "total_shift_days": 51,
+      "prerequisites_preserved": true,
+      "sme_reviewers": "ld_partner, reporting_manager, sme_assessor"
+    },
+    {
+      "employee_id": "EMP-2042",
+      "track": "internal_promotion",
+      "module_count": 4,
+      "old_weekly_hours": 6.0,
+      "new_weekly_hours": 2.0,
+      "v1_completion_date": "2026-12-22",
+      "v2_completion_date": "2027-01-25",
+      "total_shift_days": 34,
+      "prerequisites_preserved": true,
+      "sme_reviewers": "ld_partner, reporting_manager, sme_assessor"
+    },
+    {
+      "employee_id": "EMP-3088",
+      "track": "workstack_poc_shift",
+      "module_count": 5,
+      "old_weekly_hours": 8.0,
+      "new_weekly_hours": 3.0,
+      "v1_completion_date": "2026-12-20",
+      "v2_completion_date": "2027-01-22",
+      "total_shift_days": 33,
+      "prerequisites_preserved": true,
+      "sme_reviewers": "ld_partner, reporting_manager, sme_assessor"
+    }
+  ],
+  "features_summary": {
+    "EMP-5001": {
+      "track": "new_hire_onboarding",
+      "jd_skill_match_score": 0.828571,
+      "critical_skill_gap_count": 3,
+      "weekly_available_hours": 4.5,
+      "excluded_future_outcome_fields": [
+        "future_post_training_score",
+        "future_promotion_outcome"
+      ],
+      "fairness_neutralized_fields": [
+        "rotational_shift_flag",
+        "approved_leave_days"
+      ],
+      "missing_skills": [
+        "apache_airflow",
+        "dpdp_data_governance",
+        "feature_store",
+        "kubernetes_observability"
+      ]
+    },
+    "EMP-5002": {
+      "track": "internal_promotion",
+      "jd_skill_match_score": 0.754386,
+      "critical_skill_gap_count": 5,
+      "weekly_available_hours": 5.0,
+      "excluded_future_outcome_fields": [
+        "future_post_training_score",
+        "future_promotion_outcome"
+      ],
+      "fairness_neutralized_fields": [
+        "rotational_shift_flag",
+        "approved_leave_days"
+      ],
+      "missing_skills": [
+        "dpdp_data_governance",
+        "executive_stakeholder_comms",
+        "feature_store",
+        "llm_rag_governance",
+        "multi_region_dr_finops",
+        "system_architecture_tradeoffs"
+      ]
+    },
+    "EMP-5003": {
+      "track": "workstack_poc_shift",
+      "jd_skill_match_score": 0.704348,
+      "critical_skill_gap_count": 4,
+      "weekly_available_hours": 3.5,
+      "excluded_future_outcome_fields": [
+        "future_poc_outcome",
+        "future_post_training_score"
+      ],
+      "fairness_neutralized_fields": [
+        "rotational_shift_flag",
+        "approved_leave_days"
+      ],
+      "missing_skills": [
+        "fastapi",
+        "llm_rag_governance",
+        "rag_evaluation",
+        "vector_databases"
+      ]
+    },
+    "EMP-1001": {
+      "track": "new_hire_onboarding",
+      "jd_skill_match_score": 0.709524,
+      "critical_skill_gap_count": 4,
+      "weekly_available_hours": 6.0,
+      "excluded_future_outcome_fields": [],
+      "fairness_neutralized_fields": [
+        "rotational_shift_flag",
+        "approved_leave_days"
+      ],
+      "missing_skills": [
+        "apache_airflow",
+        "dpdp_data_governance",
+        "feature_store",
+        "kubernetes_observability",
+        "multi_region_dr_finops",
+        "week1_unsaid_ops"
+      ]
+    },
+    "EMP-2042": {
+      "track": "internal_promotion",
+      "jd_skill_match_score": 0.691228,
+      "critical_skill_gap_count": 5,
+      "weekly_available_hours": 6.0,
+      "excluded_future_outcome_fields": [],
+      "fairness_neutralized_fields": [
+        "rotational_shift_flag",
+        "approved_leave_days"
+      ],
+      "missing_skills": [
+        "dpdp_data_governance",
+        "executive_stakeholder_comms",
+        "llm_rag_governance",
+        "multi_region_dr_finops",
+        "system_architecture_tradeoffs"
+      ]
+    },
+    "EMP-3088": {
+      "track": "workstack_poc_shift",
+      "jd_skill_match_score": 0.408696,
+      "critical_skill_gap_count": 5,
+      "weekly_available_hours": 8.0,
+      "excluded_future_outcome_fields": [],
+      "fairness_neutralized_fields": [
+        "rotational_shift_flag",
+        "approved_leave_days"
+      ],
+      "missing_skills": [
+        "docker_deployment",
+        "dpdp_data_governance",
+        "fastapi",
+        "llm_rag_governance",
+        "python",
+        "rag_evaluation",
+        "vector_databases"
+      ]
+    }
+  },
+  "bundle_sha256": "30d3e4b12b3a01fd5ad177093d66cc65a371ed7bb872c8d0ce31cb1305f5eb45",
+  "drift_alerts": [
+    {
+      "drift_type": "jd_skill_drift",
+      "severity": "HIGH",
+      "details": [
+        {
+          "jd_id": "JD-DE-L2",
+          "missing_catalogue_skill": "sql"
+        }
+      ],
+      "recommended_action": "Author new L&D learning modules and SME rubrics for uncovered JD skills."
+    },
+    {
+      "drift_type": "schedule_slippage_drift",
+      "severity": "HIGH",
+      "details": [
+        {
+          "employee_id": "EMP-1001",
+          "event_id": "EVT-CRUNCH-1001",
+          "module_id": "MOD-ONB-01",
+          "slippage_ratio": 3.0
+        },
+        {
+          "employee_id": "EMP-1001",
+          "event_id": "EVT-CRUNCH-1001",
+          "module_id": "MOD-ONB-02",
+          "slippage_ratio": 5.5
+        },
+        {
+          "employee_id": "EMP-1001",
+          "event_id": "EVT-CRUNCH-1001",
+          "module_id": "MOD-ONB-03",
+          "slippage_ratio": 8.5
+        },
+        {
+          "employee_id": "EMP-2042",
+          "event_id": "EVT-TRAVEL-2042",
+          "module_id": "MOD-PRM-01",
+          "slippage_ratio": 2.0
+        },
+        {
+          "employee_id": "EMP-2042",
+          "event_id": "EVT-TRAVEL-2042",
+          "module_id": "MOD-PRM-02",
+          "slippage_ratio": 4.0
+        },
+        {
+          "employee_id": "EMP-2042",
+          "event_id": "EVT-TRAVEL-2042",
+          "module_id": "MOD-PRM-03",
+          "slippage_ratio": 6.8
+        },
+        {
+          "employee_id": "EMP-3088",
+          "event_id": "EVT-POC-3088",
+          "module_id": "MOD-GOV-DPDP",
+          "slippage_ratio": 1.6667
+        },
+        {
+          "employee_id": "EMP-3088",
+          "event_id": "EVT-POC-3088",
+          "module_id": "MOD-POC-01",
+          "slippage_ratio": 3.0
+        },
+        {
+          "employee_id": "EMP-3088",
+          "event_id": "EVT-POC-3088",
+          "module_id": "MOD-PRM-02",
+          "slippage_ratio": 4.75
+        },
+        {
+          "employee_id": "EMP-3088",
+          "event_id": "EVT-POC-3088",
+          "module_id": "MOD-POC-02",
+          "slippage_ratio": 6.5
+        },
+        {
+          "employee_id": "EMP-3088",
+          "event_id": "EVT-POC-3088",
+          "module_id": "MOD-POC-03",
+          "slippage_ratio": 8.25
+        }
+      ],
+      "recommended_action": "Trigger sprint capacity re-baselining or split high-load modules into micro-units."
+    }
+  ]
+}
