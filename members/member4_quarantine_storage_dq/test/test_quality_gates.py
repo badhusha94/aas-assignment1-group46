@@ -6,7 +6,7 @@ from contracts.schemas import EmployeeProfile, QualityStatus
 from members.member4_quarantine_storage_dq.quality_gates import evaluate_quality_gate
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.fixture

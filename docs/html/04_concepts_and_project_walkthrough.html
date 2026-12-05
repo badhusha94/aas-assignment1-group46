@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Plain-English Concepts &amp; Technical Walkthrough — AIML ZG509</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand">AIML ZG509 · Assignment 1 Team Hub</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="01_assignment_overview_and_rubric.html">1. Assignment &amp; Rubric</a>
+      <a href="02_architecture_and_tech_stack.html">2. Architecture &amp; Stack</a>
+      <a href="03_team_split_and_2day_plan.html">3. 5-Way Split &amp; 2-Day Plan</a>
+      <a class="active" href="04_concepts_and_project_walkthrough.html">4. Concepts &amp; Walkthrough</a>
+      <a href="05_architecture_and_workflow_diagrams.html">5. Archify Diagrams</a>
+    </div>
+  </nav>
+
+  <main>
+    <span class="badge ok">Beginner-Friendly Guide · No Prior Pipeline Experience Needed</span>
+    <h1>4. Understanding Every Concept, Tool &amp; File in Our Project</h1>
+    <p class="lead">
+      This guide explains <strong>what we are building</strong>, <strong>what every technical term from the class slides means in plain English</strong>, <strong>which tool does what</strong>, and <strong>how our code satisfies 100% of Assignment 1</strong>.
+    </p>
+
+    <h2>Part 1: The Big Picture (In 60 Seconds)</h2>
+    <div class="callout ok">
+      <strong>The Problem:</strong> Companies give every employee the same static training list. That fails when:
+      (1) a new hire learns hidden rules in Week 1 on Slack, (2) a senior engineer needs specific architecture skills for a promotion, or (3) a developer is suddenly moved to a 4-week GenAI PoC. Worse, HR spreadsheets often contain leaked Aadhaar/PAN numbers or bad data, and sudden release crunches cut study time from 6 hrs/week to 1.5 hrs/week.<br/><br/>
+      <strong>What Our System Does:</strong> It acts like a smart, governed 5-stage factory line that cleans HR/Slack/Calendar data, blocks bad records, calculates skill gaps fairly, builds a step-by-step training plan with hands-on tests, and automatically shifts dates when work gets busy.
+    </div>
+
+    <h2>Part 2: Class Material Concepts Explained Simply</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge">CS2 Slide 11 · T1 Ch. 4</span>
+        <h3>CONOPS &amp; Human-in-the-Loop (HITL)</h3>
+        <p><strong>Analogy:</strong> Opening a restaurant without a menu or budget fails. CONOPS is our "menu &amp; safety rules" before writing code.</p>
+        <p><strong>HITL Rule:</strong> Our AI <em>drafts</em> learning plans, but <strong>humans always decide</strong>. It is strictly forbidden from auto-approving promotions or failing probation.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge">CS3 Slides 46–49</span>
+        <h3>Multi-Layer Storage (Bronze → Silver → OLAP / OLTP / Vector)</h3>
+        <ul>
+          <li><strong>Bronze:</strong> Raw untouched files (like keeping original receipts).</li>
+          <li><strong>Silver (Parquet):</strong> Cleaned, PII-masked data in fast column format.</li>
+          <li><strong>OLAP (DuckDB):</strong> Analytics DB for big-picture questions ("How many staff need Airflow?").</li>
+          <li><strong>OLTP (SQLite):</strong> Live app DB for fast reads/writes ("Show Aarav's active plan v2").</li>
+          <li><strong>Vector Store:</strong> Smart text search matching messy Week-1 Slack notes to official JDs.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge danger">T1 Ch. 5 · India DPDP Act</span>
+        <h3>Quality Gates &amp; Quarantine</h3>
+        <p>Before AI touches any employee record, a bouncer checks it. If Aadhaar/PAN/phone appears, it masks it (<code>[MASKED_AADHAAR]</code>).</p>
+        <p>If a record has missing consent, an expired JD, or contradictory feedback (Case 4), it is locked in <strong>Quarantine</strong> so it cannot corrupt plans.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge warn">CS3 Fig. M2-18 · R1 Ch. 10</span>
+        <h3>Feature Store, Skew, Leakage &amp; Fairness</h3>
+        <ul>
+          <li><strong>Feature Store:</strong> Turns raw profiles into numbers (e.g. <code>jd_skill_match_score = 0.68</code>).</li>
+          <li><strong>Training-Serving Skew:</strong> Using different math in offline prep vs. live app. We prevent it by using <strong>one shared function</strong>.</li>
+          <li><strong>Data Leakage:</strong> Peeking at future exam/promotion outcomes (<code>future_*</code>). We strip them out!</li>
+          <li><strong>Fairness:</strong> Night-shift or approved-leave flags never lower someone's readiness score.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge ok">Task 5 · Graph + Events</span>
+        <h3>Prerequisite DAG &amp; Dynamic Schedule</h3>
+        <p><strong>DAG (Directed Acyclic Graph):</strong> A dependency chain so you never schedule <em>Module 3</em> before its prerequisite <em>Module 1</em>.</p>
+        <p><strong>Event-Driven Shift:</strong> When a release crunch cuts study time from <code>6.0 → 1.5 hrs/wk</code>, dates stretch automatically (<code>v1 → v2</code>) while keeping prerequisites intact.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge">CS3 Fig. M2-20 · Slide 54</span>
+        <h3>Ops Store, Versioning &amp; Drift</h3>
+        <p><strong>Ops Store:</strong> Logs how long each stage took (<code>pipeline_runs.jsonl</code>).</p>
+        <p><strong>Versioning &amp; Rollback:</strong> Saves SHA-256 fingerprints of data &amp; plans so you can undo <code>v2 → v1</code> anytime.</p>
+        <p><strong>Drift Monitor:</strong> Alerts if JDs add new skills or schedules slip &gt;30%.</p>
+      </div>
+    </div>
+
+    <h2>Part 3: Which Tool Is Doing What in Our Code?</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tool / Library</th>
+          <th>Plain-English Job</th>
+          <th>Where It Runs in Our Repo</th>
+          <th>Class Slide Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pydantic v2</strong></td>
+          <td>Strict data blueprints — rejects missing or wrong-typed fields automatically.</td>
+          <td><code>contracts/schemas.py</code></td>
+          <td>T1 Ch. 5 (Data quality checks)</td>
+        </tr>
+        <tr>
+          <td><strong>PyArrow + Parquet</strong></td>
+          <td>Saves cleaned employee tables in fast, compressed columnar files (Silver layer).</td>
+          <td><code>storage/silver/*.parquet</code> (M2 / M4)</td>
+          <td>CS3 Slide 49 (CSV vs Parquet)</td>
+        </tr>
+        <tr>
+          <td><strong>DuckDB</strong></td>
+          <td>Runs fast SQL analytics directly over Silver Parquet files (OLAP warehouse).</td>
+          <td><code>storage/olap/ld_analytics.duckdb</code> (M4)</td>
+          <td>CS3 Slide 46 &amp; 49 (OLAP)</td>
+        </tr>
+        <tr>
+          <td><strong>SQLite + SQLAlchemy</strong></td>
+          <td>Stores active learning plans, versioned diffs (<code>v1/v2</code>), and online features (OLTP).</td>
+          <td><code>storage/oltp/ld_operational.db</code> (M2–M5)</td>
+          <td>CS3 Slide 48 (RDBMS / OLTP)</td>
+        </tr>
+        <tr>
+          <td><strong>Scikit-Learn TF-IDF</strong></td>
+          <td>Converts JDs, modules, and Week-1 KT transcripts into vectors for similarity search.</td>
+          <td><code>members/member1_onboarding_conops/vector_store.py</code></td>
+          <td>CS3 Slide 48 (Vector Store)</td>
+        </tr>
+        <tr>
+          <td><strong>FastAPI + Uvicorn</strong></td>
+          <td>Exposes our pipeline as REST API endpoints (<code>/run/pipeline</code>, <code>/plans/{id}</code>).</td>
+          <td><code>members/member5_orchestration_ui_drift/api.py</code></td>
+          <td>CS1 Slide 8 &amp; CS3 Slide 58</td>
+        </tr>
+        <tr>
+          <td><strong>Streamlit</strong></td>
+          <td>Creates the 5-tab interactive web dashboard for our &le; 5-minute demo video.</td>
+          <td><code>members/member5_orchestration_ui_drift/streamlit_app.py</code></td>
+          <td>Application Layer (CS1 Slide 20)</td>
+        </tr>
+        <tr>
+          <td><strong>Prometheus Client</strong></td>
+          <td>Exposes live pipeline counters &amp; drift alerts at <code>/metrics</code>.</td>
+          <td><code>members/member5_orchestration_ui_drift/drift_monitor.py</code></td>
+          <td>CS1 Slide 8 &amp; CS3 Slide 61</td>
+        </tr>
+        <tr>
+          <td><strong>Pytest</strong></td>
+          <td>Automated test suite verifying every rule, gate, and rollback works cleanly.</td>
+          <td><code>tests/</code> &amp; <code>members/*/test_member*.py</code></td>
+          <td>ADLC V-Model Verification (CS2)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Part 4: Follow One Employee (Aarav, <code>EMP-1001</code>) Step by Step</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Input</th>
+          <th>What Our Code Does</th>
+          <th>Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Quality Gate</strong></td>
+          <td><code>case1_newhire_onboarding.json</code></td>
+          <td>Checks consent, active JD <code>JD-DE-L2@v2026.1</code>, schedule feed, and scans for PII.</td>
+          <td><span class="badge ok">PASSED</span> (Unlike Case 4, which is blocked!)</td>
+        </tr>
+        <tr>
+          <td><strong>2. KT Reconciler</strong></td>
+          <td><code>week1_kt_transcript_emp1001.md</code></td>
+          <td>Reads Slack/Teams KT note; finds undocumented rules (<code>finops_dp_</code>, Monday CAB, <code>cost_center</code>).</td>
+          <td>Adds <code>week1_unsaid_ops</code> linked to <code>JD-DE-L2</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Feature Store</strong></td>
+          <td>Profile + JD + Schedule + KT Doc</td>
+          <td>Calculates skill match, missing skills, and <code>6.0 hrs/wk</code> capacity; strips <code>future_*</code>.</td>
+          <td><code>FeatureVector</code> (<code>0.0</code> offline/online skew).</td>
+        </tr>
+        <tr>
+          <td><strong>4. Plan &amp; Rubric</strong></td>
+          <td><code>learning_modules.json</code></td>
+          <td>Topologically sorts <code>MOD-GOV-DPDP &rarr; MOD-ONB-01 &rarr; MOD-ONB-02 &rarr; MOD-ONB-03</code>.</td>
+          <td><code>PLAN-EMP-1001-V1</code> + SME Rubrics (<code>&ge;4.0/5</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>5. Live Crunch</strong></td>
+          <td><code>EVT-CRUNCH-1001</code> (6.0 &rarr; 1.5 hrs/wk)</td>
+          <td>Stretches overlapping module dates and checkpoints while keeping prerequisite order.</td>
+          <td><code>PLAN-EMP-1001-V2</code> + <code>TimelineDiff</code> (and Rollback works!).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Part 5: Assignment Requirement Coverage Check (Are We on Track?)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Assignment Requirement</th>
+          <th>Status Right Now</th>
+          <th>Who Owns Final Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CONOPS, 3 Journeys, 4 Personas, HITL, Metrics &amp; Vector Store</td>
+          <td><span class="badge ok">LIVE on main</span></td>
+          <td>Kaviya M. (Member 1)</td>
+        </tr>
+        <tr>
+          <td>Orchestrator, SHA-256 Versioning/Rollback, Drift Monitor, FastAPI &amp; Streamlit UI</td>
+          <td><span class="badge ok">LIVE on main</span></td>
+          <td>Badhusha (Member 5)</td>
+        </tr>
+        <tr>
+          <td>Unified Feature Store, Parquet Offline/Online Parity, Leakage &amp; Fairness</td>
+          <td><span class="badge ok">LIVE (46/46 Tests Passing)</span></td>
+          <td>Navin Balaji S. (Member 2)</td>
+        </tr>
+        <tr>
+          <td>Prerequisite DAG Plan, SME Rubrics &amp; Event-Driven Schedule Engine</td>
+          <td><span class="badge ok">LIVE (46/46 Tests Passing)</span></td>
+          <td>Ghumare Avishkar Rajendra (Member 3)</td>
+        </tr>
+        <tr>
+          <td>Bronze/Silver Parquet/DuckDB/OLTP, Quality Gates, DPDP PII &amp; RBAC</td>
+          <td><span class="badge ok">LIVE (46/46 Tests Passing)</span></td>
+          <td>Yuwaraj T. K. (Member 4)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      AIML ZG509 · Group 46 · <a href="index.html" style="color:var(--accent);">Back to Team Hub</a>
+    </footer>
+  </main>
+</body>
+</html>
