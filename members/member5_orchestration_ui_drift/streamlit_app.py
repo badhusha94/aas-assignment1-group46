@@ -352,11 +352,17 @@ if view_mode == "Live Case Runner (Demo Screen)":
             except Exception as exc:
                 st.toast(f"Run failed: {exc}", icon="❌")
                 st.error(f"Invalid JSON or Schema Error: {exc}")
+    def _reset_json_editor(payload: dict) -> None:
+        st.session_state["live_case_json_editor"] = json.dumps(payload, indent=2)
+        st.toast("Reset JSON to original dataset.", icon="↩️")
+
     with c_reset:
-        if st.button("Reset JSON to Original", width="stretch"):
-            st.session_state["live_case_json_editor"] = json.dumps(selected_case["payload"], indent=2)
-            st.toast("Reset JSON to original dataset.", icon="↩️")
-            st.rerun()
+        st.button(
+            "Reset JSON to Original",
+            width="stretch",
+            on_click=_reset_json_editor,
+            args=(selected_case["payload"],),
+        )
     with c_clean:
         if st.button("Clean This Case", width="stretch"):
             rec_id = selected_case["payload"]["record_id"]
