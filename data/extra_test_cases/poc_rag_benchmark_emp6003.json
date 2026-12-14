@@ -1,0 +1,26 @@
+{
+  "record_id": "REC-6003",
+  "employee_id": "EMP-6003",
+  "full_name": "Ananya Chatterjee",
+  "track": "workstack_poc_shift",
+  "role_title": "Platform Engineer -> Temporary PoC: GenAI RAG & Agentic PoC Lead",
+  "current_jd_id": "JD-DE-L2",
+  "current_jd_version": "v2026.1",
+  "target_jd_id": "JD-POC-GENAI",
+  "target_jd_version": "v2026.1",
+  "as_of_timestamp": "2026-11-26T10:00:00+05:30",
+  "skills": {
+    "python": 3.8,
+    "sql": 4.0,
+    "docker_deployment": 3.6,
+    "fastapi": 2.1,
+    "vector_databases": 1.5,
+    "rag_evaluation": 1.2,
+    "llm_rag_governance": 1.8
+  },
+  "resume_summary": "4 years building Kubernetes data services and internal Python CLI tools.",
+  "poc_brief_text": "Deliver a 4-week RAG evaluation benchmark and FastAPI retrieval service with DPDP masking.",
+  "poc_deadline": "2026-12-24",
+  "pii_consent_granted": true,
+  "raw_metadata": {"source": "jira_poc_assignment_webhook"}
+}
