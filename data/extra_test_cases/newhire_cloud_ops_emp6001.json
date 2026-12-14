@@ -1,0 +1,28 @@
+{
+  "record_id": "REC-6001",
+  "employee_id": "EMP-6001",
+  "full_name": "Divya Krishnan",
+  "track": "new_hire_onboarding",
+  "role_title": "Data & AI Platform Engineer (L2)",
+  "current_jd_id": null,
+  "current_jd_version": null,
+  "target_jd_id": "JD-DE-L2",
+  "target_jd_version": "v2026.1",
+  "as_of_timestamp": "2026-11-26T10:00:00+05:30",
+  "skills": {
+    "python": 3.9,
+    "sql": 4.4,
+    "apache_airflow": 2.5,
+    "feature_store": 1.8,
+    "kubernetes_observability": 1.9,
+    "dpdp_data_governance": 2.0
+  },
+  "resume_summary": "3.5 years in retail data engineering with Python, Snowflake, and DBT.",
+  "interview_positives": ["Strong SQL modeling and DBT tests"],
+  "interview_gaps": ["Needs internal Airflow conventions and Feature Store parity testing"],
+  "week1_unsaid_notes": ["Must attach FinOps cost_center tags on all scheduled DAGs"],
+  "appraisal_ratings": [],
+  "feedback_360_notes": [],
+  "pii_consent_granted": true,
+  "raw_metadata": {"source": "workday_onboarding_export"}
+}

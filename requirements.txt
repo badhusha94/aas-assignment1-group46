@@ -8,10 +8,12 @@ duckdb>=1.0.0
 # ML / Semantic Matching / Vector Retrieval
 scikit-learn>=1.3.0
 numpy>=1.24.0
+joblib>=1.3.0
 
 # API Serving & Interactive Demo UI (Class Materials: FastAPI + Demo UI)
 fastapi>=0.110.0
 uvicorn>=0.27.0
+httpx>=0.27.0
 streamlit>=1.32.0
 
 # Observability & Testing

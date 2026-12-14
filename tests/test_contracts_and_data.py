@@ -61,3 +61,20 @@ def test_adhoc_docs_exist():
     adhoc_dir = ROOT / "data" / "adhoc_docs"
     files = list(adhoc_dir.iterdir())
     assert len(files) >= 3
+
+
+def test_extra_test_data_files_valid():
+    extra_dir = ROOT / "data" / "extra_test_cases"
+    for fname in [
+        "newhire_cloud_ops_emp6001.json",
+        "promotion_mlops_lead_emp6002.json",
+        "poc_rag_benchmark_emp6003.json",
+    ]:
+        data = json.loads((extra_dir / fname).read_text())
+        profile = EmployeeProfile(**data)
+        assert profile.pii_consent_granted is True
+
+    malformed = json.loads((extra_dir / "malformed_edge_cases.json").read_text())
+    m_prof = EmployeeProfile(**malformed["malformed_records"][0])
+    assert m_prof.pii_consent_granted is False
+

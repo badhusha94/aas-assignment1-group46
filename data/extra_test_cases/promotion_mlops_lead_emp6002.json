@@ -1,0 +1,27 @@
+{
+  "record_id": "REC-6002",
+  "employee_id": "EMP-6002",
+  "full_name": "Siddharth Joshi",
+  "track": "internal_promotion",
+  "role_title": "Senior Data Engineer (L2) -> Senior AI Systems Architect (L3)",
+  "current_jd_id": "JD-DE-L2",
+  "current_jd_version": "v2026.1",
+  "target_jd_id": "JD-ARCH-L3",
+  "target_jd_version": "v2026.1",
+  "as_of_timestamp": "2026-11-26T10:00:00+05:30",
+  "skills": {
+    "python": 4.4,
+    "sql": 4.5,
+    "feature_store": 4.0,
+    "dpdp_data_governance": 3.6,
+    "system_architecture_tradeoffs": 2.9,
+    "multi_region_dr_finops": 2.4,
+    "llm_rag_governance": 2.2,
+    "executive_stakeholder_comms": 2.8
+  },
+  "resume_summary": "5.5 years internal tenure leading batch and streaming ingestion pipelines.",
+  "appraisal_ratings": [4.3, 4.4, 4.5],
+  "feedback_360_notes": ["Strong technical mentorship; needs multi-region DR FinOps modeling before ARB"],
+  "pii_consent_granted": true,
+  "raw_metadata": {"source": "hrms_promotion_nomination", "promotion_cycle": "H1-2027"}
+}

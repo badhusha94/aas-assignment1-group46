@@ -1,0 +1,22 @@
+{
+  "malformed_records": [
+    {
+      "record_id": "REC-6004",
+      "employee_id": "EMP-9904",
+      "full_name": "Test Malformed User",
+      "track": "internal_promotion",
+      "role_title": "Engineer",
+      "current_jd_id": "JD-DE-L2-LEGACY",
+      "current_jd_version": "v2024.0-DEPRECATED",
+      "target_jd_id": "JD-ARCH-L3",
+      "target_jd_version": "v2024.0-DEPRECATED",
+      "as_of_timestamp": "2026-11-26T10:00:00+05:30",
+      "skills": {"python": 3.2},
+      "resume_summary": "PAN: ZZZZZ9999Z, Email: test.leak@example.com",
+      "appraisal_ratings": [4.8],
+      "interview_gaps": ["Probation risk flagged in legacy review"],
+      "pii_consent_granted": false,
+      "raw_metadata": {"expected_gate_outcome": "QUARANTINE"}
+    }
+  ]
+}
