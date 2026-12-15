@@ -98,7 +98,14 @@ def filter_for_role(payload: dict, role: GovernanceRole) -> dict:
     if role == GovernanceRole.EMPLOYEE:
         return _remove_keys_recursive(
             result,
-            {"feedback_360_notes", "interview_positives", "interview_gaps", "raw_metadata"},
+            {
+                "feedback_360_notes",
+                "interview_positives",
+                "interview_gaps",
+                "promotion_flag",
+                "promotion_flags",
+                "raw_metadata",
+            },
         )
 
     if role == GovernanceRole.MANAGER:
